@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carte des certificats IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an internal Hi! PARIS benchmark shown to colleagues and partner schools
+   IDEA a Hi! PARIS briefing sheet: brand-blue masthead, white working sheet, pink only for our own offer
+   PICTURE the rotatable level × hours × seriousness cube; IP Paris & co in Hi! PARIS pink, France in brand blue, international quiet
+   COLOUR white ground, Hi! PARIS blue #004676 masthead and ink, pink #FF034D accent; night: deep blue ground
+   TYPE Nunito 800-900 (the template's face) + Nunito Sans
+   LAYOUT blue masthead with title and figures; tabs Carte / Liste / Méthode; chart two-thirds + fiche one-third. Phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#061a2b);--panel:light-dark(#f3f7fa,#0b2437);--panel2:light-dark(#e6eff5,#113049);--ink:light-dark(#0a2d45,#e6f0f7);--mute:light-dark(#4d6a7c,#97b2c4);--line:light-dark(rgba(0,70,118,.15),rgba(190,220,240,.15));--grid:light-dark(rgba(0,70,118,.2),rgba(190,220,240,.2));--brand:#004676;--mast:light-dark(#004676,#00304f);--pink:#FF034D;--fr:light-dark(#004676,#5cb3e6);--int:light-dark(#a3b8c6,#4f687b);--open:light-dark(#2b8fcf,#5cb3e6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num,.brand{font-family:Nunito,system-ui,sans-serif;letter-spacing:-.01em}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.mast{background:var(--mast);color:#fff}
+.mast .wrap{padding-block:clamp(22px,3.5vw,44px) 0}
+.brand{font-weight:900;font-size:20px;margin:0 0 18px}
+.brand b{color:var(--pink)}
+.brand span{font-weight:700;opacity:.75;font-size:15px;margin-left:10px}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;font-weight:900;margin:0 0 12px;text-wrap:balance;max-width:22ch}
+.lede{color:#cfe2ee;max-width:70ch;margin:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:1px;background:rgba(255,255,255,.18);border-radius:12px 12px 0 0;overflow:hidden;margin-top:24px}
+.kpi{background:var(--mast);padding:14px 16px}
+.kpi .num{font-size:clamp(26px,3vw,34px);font-weight:900;line-height:1}
+.kpi .num.pk{color:var(--pink)}
+.kpi span{display:block;color:#cfe2ee;font-size:14px;margin-top:6px}
+@media(max-width:600px){.kpi:last-child{grid-column:1/-1}}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:4px;overflow-x:auto}
+.tabs a{flex:none;padding:14px 16px 12px;min-height:44px;text-decoration:none;color:var(--mute);font-weight:700;border-bottom:3px solid transparent}
+.tabs a[aria-current=page]{color:var(--ink);border-color:var(--pink)}
+</style>
+<header class="mast">
+  <div class="wrap">
+    <p class="brand"><b>Hi!</b> PARIS<span>Éducation & Innovation · benchmark décembre 2026</span></p>
+    <h1>Certificats IA&nbsp;: le sérieux et l'accès étudiant se croisent rarement</h1>
+    <p class="lede" id="lede">Chaque point est un certificat, placé selon son niveau LMD estimé, son volume horaire et, en 3D, son sérieux.</p>
+    <div class="kpis" id="kpis"></div>
+  </div>
+</header>
+<nav class="tabs" aria-label="Onglets"><div class="wrap"><a href="#carte" data-t="carte">Carte</a><a href="#liste" data-t="liste">Liste</a><a href="#eleves" data-t="eleves">Labelliser les élèves</a><a href="#methode" data-t="methode">Méthode</a></div></nav>
+
+<style>
+.view{padding-block:20px 36px}
+.view[hidden]{display:none}
+.stage{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:18px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
+.seg{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;padding:8px 14px;min-height:38px;border-radius:999px;cursor:pointer;color:var(--mute);font-weight:700;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--brand);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 12px;min-height:38px;cursor:pointer;font-size:14px;font-weight:600}
+.chip i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.chip[aria-pressed=false]{opacity:.5}
+.chip[aria-pressed=false] i{background:transparent!important;outline:1.5px solid var(--mute)}
+.search{flex:1 1 180px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-height:40px;font-size:16px}
+.fig{position:relative;height:clamp(420px,58vh,620px);touch-action:none;background:var(--bg)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+.fig.drag>svg{cursor:grabbing}
+svg text{font:13px "Nunito Sans",sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+svg .ttl{fill:var(--ink);font-weight:700}
+.hint{position:absolute;right:12px;bottom:10px;font-size:13px;color:var(--mute);pointer-events:none}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);padding:8px 10px;border-radius:8px;font-size:13px;line-height:1.35;max-width:270px;opacity:0;transition:opacity .12s}
+.tip b{display:block;font-size:14px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;padding:10px 14px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:11px;height:11px;border-radius:50%}
+.legend i.est{background:transparent!important;border:1.5px dashed var(--ink)}
+.ser{padding:10px 14px 12px;border-top:1px solid var(--line)}
+.ser h3{font-size:15px;margin:0 0 8px}
+.ser ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:8px 14px}
+.ser li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;align-items:center;font-size:13px;line-height:1.3;color:var(--mute)}
+.ser li b{color:var(--ink)}
+.ser svg{width:30px;height:30px}
+.nohours{padding:10px 14px 14px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.nohours button{border:1px dashed var(--line);background:none;border-radius:8px;padding:4px 9px;margin:4px 6px 0 0;cursor:pointer;font-size:13px;color:var(--ink)}
+.side{padding:18px;align-self:start;position:sticky;top:60px}
+.side h2{font-size:22px;line-height:1.15;margin:8px 0 4px;font-weight:800}
+.side .inst{color:var(--mute);margin:0 0 14px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;color:#fff}
+.dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 14px;margin:0;font-size:15px}
+.dl dt{color:var(--mute)}
+.dl dd{margin:0}
+.dl small{color:var(--mute)}
+.stars{letter-spacing:2px;color:var(--pink)}
+.go{display:inline-flex;align-items:center;gap:6px;margin-top:16px;padding:10px 16px;min-height:44px;border-radius:999px;background:var(--brand);color:#fff;font-weight:700;text-decoration:none}
+.go:hover{background:var(--pink)}
+.src{color:var(--mute);font-size:13px;margin:6px 0 0;overflow-wrap:anywhere}
+td a.lk{color:var(--brand);font-weight:700;text-decoration:none;white-space:nowrap}
+:root[data-theme=dark] td a.lk{color:var(--fr)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) td a.lk{color:var(--fr)}}
+.stars small{letter-spacing:0;display:block;font-size:13px}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+</style>
+<main>
+<section class="wrap view" id="v-carte">
+ <div class="stage">
+  <section class="box" aria-label="Projection des certificats">
+    <div class="ctrl">
+      <div class="seg" role="group" aria-label="Vue"><button id="v2" aria-pressed="false">2D</button><button id="v3" aria-pressed="true">3D</button></div>
+      <div class="seg" role="group" aria-label="Taille des points"><button id="sS" aria-pressed="true">Taille : sérieux</button><button id="sP" aria-pressed="false">prix</button></div>
+      <div class="seg" role="group" aria-label="Couleur"><button id="cP" aria-pressed="true">Couleur : périmètre</button><button id="cA" aria-pressed="false">accès étudiant</button></div>
+    </div>
+    <div class="ctrl">
+      <div class="chips" id="chips"></div>
+      <button class="chip" id="stu" aria-pressed="false"><i style="background:var(--open)"></i>Ouverts aux élèves ou étudiants</button>
+      <button class="chip" id="est" aria-pressed="true"><i class="est" style="background:transparent;border:1.5px dashed var(--ink)"></i>Heures estimées d'après le prix</button>
+      <input class="search" id="q" type="search" placeholder="Rechercher…" aria-label="Rechercher">
+    </div>
+    <div class="fig" id="fig"><svg id="svg" role="img" aria-label="Nuage de points des certificats IA"></svg><div class="tip" id="tip"></div><div class="hint" id="hint">Glisser pour tourner</div></div>
+    <div class="legend" id="legend"></div>
+    <div class="ser"><h3>Sérieux (taille des points en mode sérieux, profondeur en 3D)</h3><ol id="serLeg"></ol></div>
+    <div class="nohours" id="nohours"></div>
+  </section>
+  <aside class="box side" id="side" aria-live="polite"></aside>
+ </div>
+</section>
+
+<style>
+.list h2,.meth h2{font-size:28px;line-height:1.1;margin:0 0 6px;font-weight:800}
+.list>p{color:var(--mute);margin:0 0 14px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--panel);cursor:pointer;white-space:nowrap;font-weight:700}
+th[aria-sort]::after{content:" ↓";color:var(--pink)}
+th[aria-sort=ascending]::after{content:" ↑"}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.n em{color:var(--mute)}
+tbody tr{cursor:pointer}
+tbody tr:hover,tbody tr.on{background:var(--panel2)}
+td .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px}
+.lfil{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 12px;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left}.stack td:first-child{display:block;text-align:left;font-weight:700}.stack td:first-child::before{content:none}}
+</style>
+<section class="wrap view list" id="v-liste" hidden>
+  <h2>Tous les certificats</h2>
+  <p id="count"></p>
+  <div class="lfil" id="lfil"></div>
+  <div class="scroll"><table class="stack"><thead><tr id="thead"></tr></thead><tbody id="tbody"></tbody></table></div>
+</section>
+
+<style>
+.meth .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:14px}
+.meth .box{padding:18px}
+.meth h3{font-size:19px;margin:0 0 8px;font-weight:800}
+.meth p,.meth li{color:var(--ink)}
+.meth .mute{color:var(--mute);font-size:14px}
+.lv{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+.lv td{padding:7px 8px;border-bottom:1px solid var(--line);cursor:default}
+.lv td:first-child{font-weight:800;white-space:nowrap;color:var(--brand)}
+:root[data-theme=dark] .lv td:first-child{color:var(--fr)}
+.rfig{position:relative;height:340px;background:var(--bg);border-radius:10px;margin-top:10px}
+.rfig>svg{position:absolute;inset:0;width:100%;height:100%}
+.wide{grid-column:1/-1}
+.meth .seg{margin-top:4px}
+.fam td:nth-child(n+2){text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fam th{cursor:default}
+.fam tr{cursor:default}
+.fam td i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+.rfig{height:420px!important}
+@media(max-width:800px){.meth .cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.elv .lead{max-width:75ch;margin:0 0 4px}
+.elv .cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+.elv ul{margin:0;padding-left:18px}
+.elv li{margin:0 0 8px}
+.elv a{color:var(--brand);font-weight:700}
+:root[data-theme=dark] .elv a{color:var(--fr)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .elv a{color:var(--fr)}}
+.efig{position:relative;height:400px;background:var(--bg);border-radius:10px;margin-top:10px}
+.efig>svg{position:absolute;inset:0;width:100%;height:100%}
+.efig circle{cursor:pointer}
+.prop{border:2px solid var(--pink);border-radius:14px;padding:18px;margin-top:22px;background:var(--panel)}
+.flag{display:inline-block;background:var(--pink);color:#fff;font-weight:800;font-size:13px;padding:3px 10px;border-radius:999px;margin-bottom:8px}
+.pal{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+.pal th{background:var(--panel2);cursor:default;white-space:normal}
+.pal tr{cursor:default}
+.pal td:first-child{font-weight:800;white-space:nowrap}
+.pal tr.min td{background:color-mix(in srgb,var(--pink) 10%,transparent)}
+.elv .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:16px}
+@media(max-width:900px){.elv .cols3,.elv .two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.pal.stack thead{display:none}.pal.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.pal.stack td{display:block;border:0;padding:3px 12px;text-align:left}.pal.stack td::before{content:attr(data-l) " : ";color:var(--mute);font-weight:600}.pal.stack td:first-child::before{content:none}}
+</style>
+<section class="wrap view meth elv" id="v-eleves" hidden>
+  <h2>Labelliser les élèves dès un niveau minimal</h2>
+  <p class="lead" id="eLead"></p>
+  <div class="box" style="margin-top:14px">
+    <h3>Certificats ouverts aux élèves ou étudiants : niveau et sérieux</h3>
+    <p class="mute" style="margin:0">Zone rose : ce qu'un label de niveau minimal devrait atteindre (socle Bac–L2, preuve évaluée de façon indépendante). Cliquer un point ouvre sa fiche.</p>
+    <div class="efig" id="efig"><svg id="esvg" role="img" aria-label="Certificats ouverts aux étudiants selon leur niveau LMD et leur sérieux"></svg><div class="tip" id="etip"></div></div>
+    <div class="legend" id="eleg" style="border-top:0;padding-inline:0"></div>
+  </div>
+
+  <div class="cols3">
+    <div class="box">
+      <h3>Les cadres de référence</h3>
+      <ul>
+        <li><b>UNESCO (2024)</b> : 12 compétences en 4 dimensions, sur 3 niveaux de progression, <i>Comprendre, Appliquer, Créer</i>. C'est la grille la plus directe pour définir des paliers. <a href="https://inee.org/fr/node/13027706" target="_blank" rel="noopener">Cadre ↗</a></li>
+        <li><b>AI Act, art. 4</b> : depuis l'Omnibus (en vigueur le 27 juillet 2026), employeurs et fournisseurs doivent prendre des mesures qui soutiennent la maîtrise de l'IA, sans exiger de niveau individuel ni de certification. Un label n'est donc pas obligatoire, mais il donne une preuve aux employeurs. <a href="https://www.lewissilkin.com/insights/2026/07/27/the-digital-omnibus-on-ai-enters-into-force-today-102nedo" target="_blank" rel="noopener">Analyse ↗</a></li>
+        <li><b>Pix</b> : parcours IA obligatoires en 4e, 2de et CAP à partir de 2026. Les futurs bacheliers arriveront avec une acculturation, mais sans certification. <a href="https://www.banquedesterritoires.fr/pix-lance-des-parcours-obligatoires-sur-lintelligence-artificielle-pour-15-million-deleves-des-2026" target="_blank" rel="noopener">Source ↗</a></li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Ce que font les autres établissements</h3>
+      <ul>
+        <li><b>MIAI Grenoble</b> : deux labels depuis 2022, <i>AI &amp; Application</i> et <i>AI Core</i>, attribués à des cursus (16 en AI Core, 17 en AI &amp; Application), ouverts à de nouvelles disciplines en 2026. <a href="https://miai-cluster.univ-grenoble-alpes.fr/education/ai-labels-/" target="_blank" rel="noopener">Labels ↗</a></li>
+        <li><b>Paris-Saclay, BrevetAI</b> : évaluation qui donne des ECTS aux étudiants ou une micro-certification Paris-Saclay ; déploiement national en 2026-2027 et accès gratuit sur FUN MOOC. <a href="https://www.universite-paris-saclay.fr/en/news/brevetaifr-universite-paris-saclays-dataia-institute-launches-training-programme-help-users-better-understand-ai" target="_blank" rel="noopener">Annonce ↗</a></li>
+        <li><b>IÉSEG</b> : Open Badge « Generative AI » qui atteste la compréhension et l'usage responsable de l'IA générative. <a href="https://openbadgefactory.com/obv3/credentials/af24b1df599666cc218c32b49fe11777aec94d5f.html" target="_blank" rel="noopener">Badge ↗</a></li>
+        <li><b>Paris 1, Côte d'Azur</b> : Collège de l'IA (DU pour les étudiants de licence) et mineure IA EFELIA en ECTS, réservés à leurs étudiants.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Ce qui manque</h3>
+      <ul>
+        <li>Les labels <b>de cursus</b> (MIAI) disent ce que vaut une formation, pas ce que sait chaque élève.</li>
+        <li>Les dispositifs <b>d'acculturation</b> (BrevetAI, Pix, Elements of AI) s'arrêtent au premier niveau et n'ont pas de palier suivant.</li>
+        <li>Les formations <b>sérieuses</b> (mineures, DU, cours crédités) restent internes à une école et n'ont pas de nom commun.</li>
+        <li>Personne ne propose un label <b>commun à plusieurs écoles</b>, obtenu dès un niveau minimal, puis gravi palier par palier.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="prop">
+    <span class="flag">Proposition Hi! PARIS, à discuter</span>
+    <h3>Un label en quatre paliers, le premier étant le niveau minimal</h3>
+    <p class="mute" style="margin:0">Paliers alignés sur les niveaux UNESCO et LMD. Volumes indicatifs, calés sur les certificats du benchmark (BrevetAI 20 h, Elements of AI 30 h, Data Bootcamp 35 h).</p>
+    <div class="scroll" style="margin-top:10px"><table class="pal stack"><thead><tr><th>Palier</th><th>UNESCO</th><th>LMD</th><th>Ce qui est prouvé</th><th>Évaluation</th><th>Volume indicatif</th><th>Équivalences possibles</th></tr></thead><tbody>
+      <tr class="min"><td>1 · Socle</td><td data-l="UNESCO">Comprendre</td><td data-l="LMD">Bac–L1</td><td data-l="Prouvé">Fonctionnement, limites et risques de l'IA, usage responsable, esprit critique</td><td data-l="Évaluation">QCM surveillé sur une banque commune + cas pratique court</td><td data-l="Volume">10–20 h</td><td data-l="Équivalences">BrevetAI, Elements of AI (sous réserve de l'épreuve surveillée)</td></tr>
+      <tr><td>2 · Appliquer</td><td data-l="UNESCO">Appliquer</td><td data-l="LMD">L2–L3</td><td data-l="Prouvé">Choisir, utiliser et évaluer des outils d'IA dans sa discipline</td><td data-l="Évaluation">Mini-projet noté + soutenance</td><td data-l="Volume">30–60 h, 2–5 ECTS</td><td data-l="Équivalences">Cours IA obligatoire de l'X (2A), Data Bootcamp + projet, mineures IA</td></tr>
+      <tr><td>3 · Concevoir</td><td data-l="UNESCO">Créer</td><td data-l="LMD">M1</td><td data-l="Prouvé">Concevoir et intégrer une solution d'IA dans un cas réel</td><td data-l="Évaluation">Projet encadré, crédité en ECTS</td><td data-l="Volume">6–15 ECTS</td><td data-l="Équivalences">Certificat Data for Management HEC × X ; proche du label MIAI AI &amp; Application</td></tr>
+      <tr><td>4 · Expert</td><td data-l="UNESCO">Créer</td><td data-l="LMD">M2–D</td><td data-l="Prouvé">Développer et évaluer des modèles, recherche</td><td data-l="Évaluation">Cursus cœur IA, mémoire ou thèse</td><td data-l="Volume">Parcours complet</td><td data-l="Équivalences">Masters et parcours IA d'IP Paris ; proche du label MIAI AI Core</td></tr>
+    </tbody></table></div>
+    <div class="two">
+      <div>
+        <h3>Comment ça marche</h3>
+        <ul>
+          <li><b>Un label, plusieurs voies</b> : un palier s'obtient par l'épreuve commune ou par équivalence d'un certificat de la liste reconnue.</li>
+          <li><b>Évaluation mutualisée sur Hi! PACE</b> : banque de questions et de cas partagée entre écoles, passée en surveillance pour atteindre 4/5 sur l'échelle de sérieux.</li>
+          <li><b>Délivrance en Open Badge</b> (micro-certification vérifiable), mentionnée au supplément au diplôme.</li>
+          <li><b>Palier 1 pour tous</b> : possible en 1re année dans les écoles d'IP Paris et à HEC, et ouvert aux lycéens du programme Hi! PARIS.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>À trancher</h3>
+        <ul>
+          <li>Qui délivre le label : Hi! PARIS ou chaque école, sous une marque commune ?</li>
+          <li>Palier 1 obligatoire ou volontaire ?</li>
+          <li>Surveillance du palier 1 : présentiel ou en ligne ?</li>
+          <li>Durée de validité : faut-il renouveler le socle quand les outils changent ?</li>
+          <li>Lien avec le projet de certificat multiniveaux (lycéens → entreprises) et avec les labels MIAI pour une reconnaissance entre clusters.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap view meth" id="v-methode" hidden>
+  <h2>Comment les certificats sont placés</h2>
+  <div class="cols">
+    <div class="box">
+      <h3>Le niveau LMD mesure le contenu, pas le public</h3>
+      <p>Le niveau dit ce qu'il faut savoir pour suivre et ce qu'on sait en sortant : prérequis en maths et en code, profondeur technique, ECTS quand il y en a. L'ancienneté des participants n'entre pas en compte.</p>
+      <p>Une initiation reste donc au niveau débutant, même vendue à des dirigeants : HEC Activating AI for Business ou Harvard Kennedy School sont placés en L1. Les programmes de stratégie pour cadres, sans prérequis technique mais qui demandent de piloter un projet ou une transformation, montent en L2–L3. Ils atteignent M1 lorsqu'ils supposent un projet IA réel ou une méthode outillée (conduite de projet GenAI, ISO 42001).</p>
+      <table class="lv"><tbody>
+        <tr><td>Pré-bac</td><td>Collège ou lycée, acculturation</td></tr>
+        <tr><td>Bac</td><td>Usage d'outils, aucun prérequis</td></tr>
+        <tr><td>L1–L2</td><td>Fondamentaux de l'IA, initiations pour tous publics, dirigeants compris</td></tr>
+        <tr><td>L3</td><td>Connaissances structurées, bases de programmation, ou stratégie IA pour cadres</td></tr>
+        <tr><td>M1</td><td>Spécialisation technique ou pilotage outillé de niveau master</td></tr>
+        <tr><td>M2</td><td>Expertise : bac+5, maths et code solides, ou titre RNCP niveau 7</td></tr>
+        <tr><td>D</td><td>Recherche (doctorants, post-docs)</td></tr>
+      </tbody></table>
+      <p class="mute">Ce sont des estimations faites à la main. Les cas limites, surtout entre L2 et L3 pour les programmes de stratégie, se discutent.</p>
+    </div>
+    <div class="box">
+      <h3>Le sérieux note la preuve, pas le prestige</h3>
+      <p>La note dit ce que le certificat prouve : qui évalue, comment, et ce que vaut le titre obtenu.</p>
+      <ul id="serLeg2" style="list-style:none;padding:0;margin:0;display:grid;gap:8px"></ul>
+    </div>
+    <div class="box wide">
+      <h3 id="regT"></h3>
+      <p id="regP"></p>
+      <div class="seg" role="group" aria-label="Échelles"><button id="rl" aria-pressed="true">Échelles log</button><button id="rn" aria-pressed="false">linéaires</button></div>
+      <div class="rfig" id="rfig"><svg id="rsvg" role="img" aria-label="Prix et heures des certificats, avec les lignes de prix horaire"></svg></div>
+      <div class="scroll" style="margin-top:12px"><table class="fam"><thead><tr><th>Famille</th><th>Certificats</th><th>Prix horaire médian</th><th>Fourchette</th></tr></thead><tbody id="famT"></tbody></table></div>
+      <p class="mute">Calcul sur les certificats payants dont le volume horaire est connu. Diagonales grises : prix horaire constant. Trait de couleur : prix horaire médian de la famille, utilisé pour estimer les heures manquantes (cercles creux). Anneau rose : IP Paris &amp; co.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+.foot{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--mute);font-size:14px}
+</style>
+<footer class="wrap foot">Source : benchmark des certificats IA Hi! PARIS (tableur, décembre 2026). Heures et prix convertis en euros sont des ordres de grandeur ; niveau LMD, sérieux et heures estimées sont des estimations. Le programme lycéens et le projet de certificat multiniveaux Hi! PARIS viennent d'une source interne (comité Hi! PACE, nov. 2026).</footer>
+
+<script>
+{
+const RAW=[["Stanford – AI Graduate Certificate", "Stanford University", "États-Unis", 0, "M2", 1, "iu", 420, 19608, "Technique avancée (expert)", "Examens notés", "Crédits universitaires, capitalisables vers un master", 5, "Ingénieurs, chercheurs", "https://online.stanford.edu/programs/artificial-intelligence-graduate-certificate"], ["ETH Zurich – CAS in Computer Science (Machine Intelligence)", "ETH Zurich", "Suisse", 0, "M2", 0, "iu", 600, 8560, "Technique avancée (expert)", "Examens des cours ETH", "20 ECTS (CAS)", 5, "Ingénieurs expérimentés", "https://inf.ethz.ch/continuing-education/certificate-program.html"], ["ETH Zurich – DAS in Data Science", "ETH Zurich", "Suisse", 0, "M2", 0, "iu", 1100, 12840, "Technique avancée (expert)", "Examens + projet capstone", "35–45 ECTS (DAS)", 5, "Data scientists, ingénieurs", "https://inf.ethz.ch/continuing-education/das-datascience.html"], ["UZH – CAS Generative AI", "Université de Zurich", "Suisse", 0, "M1", 0, "iu", 300, 9523, "Technique + management", "Mémoire final", "10 ECTS (CAS)", 5, "Cadres, experts", "https://www.executive-education.uzh.ch/en/informatics/programs/generativeai.html"], ["ZHAW – CAS Responsible AI", "ZHAW", "Suisse", 0, "M1", 0, "iu", 330, 7169, "Gouvernance / IA responsable", "Projet évalué", "12 ECTS (CAS)", 4, "Cadres, chefs de projet", "https://www.zhaw.ch/en/engineering/continuing-education/detail/course/cas-responsible-ai"], ["Cnam – Certificat de spécialisation Intelligence artificielle", "Cnam", "France", 0, "M1", 0, "fu", 250, null, "Technique (ML, deep learning)", "Examens par UE", "30 ECTS (5 UE)", 5, "Salariés en reprise d'études", "https://www.cnam.fr/cnam/formation/CS9700A/0"], ["Sorbonne Université – DU Machine Learning et IA", "Sorbonne Université (SCAI)", "France", 0, "M1", 0, "fu", 98, 8250, "Technique (data science, deep learning)", "Jury de DU", "Diplôme d'université, éligible CPF", 4, "Ingénieurs, analystes", "https://fc.sorbonne-universite.fr/nos-offres/machine-learning-et-intelligence-artificielle-formation-continue/"], ["Sorbonne Université – DU IA appliquée à la finance et l'actuariat", "Sorbonne Université", "France", 0, "M1", 0, "fu", 350, 5055, "Technique sectorielle (finance)", "Jury de DU", "Diplôme d'université", 4, "Actuaires, quants", "https://fc.sorbonne-universite.fr/nos-offres/intelligence-artificielle-appliquee-a-la-finance-et-lactuariat/"], ["Université Paris-Saclay – DU IA en santé", "Université Paris-Saclay", "France", 0, "M2", 1, "fu", 80, 2500, "Applications sectorielles (santé)", "Jury de DU", "Diplôme d'université", 4, "Professionnels de santé, pharma", "https://www.pharmacie.universite-paris-saclay.fr/sites/default/files/2026-07/plaquette_du_-_ia_sante.pdf"], ["NUS-ISS – Graduate Certificate in Architecting AI Systems", "National University of Singapore", "Singapour", 0, "M1", 0, "iu", null, 7770, "Technique (architecture IA)", "Examens + module pratique", "Graduate certificate capitalisable", 5, "Ingénieurs", "https://www.iss.nus.edu.sg/stackable-certificate-programmes/graduate-certificate/artificial-intelligence/graduate-certificate-in-architecting-ai-systems"], ["ESSEC – Executive Master in Artificial Intelligence", "ESSEC Business School", "France", 0, "M2", 0, "fu", null, null, "Pilotage / stratégie (diplômant)", "Blocs RNCP + mémoire", "Titre RNCP + diplôme d'établissement", 5, "Cadres dirigeants", "https://www.essec.edu/en/program/executive-master-in-artificial-intelligence/"], ["ESSEC – Executive Certificate in Digital Transformation", "ESSEC Business School", "France", 0, "M1", 0, "fu", null, 9900, "Stratégie digitale & IA", "Évaluation par module", "32 ECTS, éligible CPF", 4, "Managers", "https://www.essec.edu/en/program/executive-certificate-in-digital-transformation/"], ["École Polytechnique – Conduire un projet d'IA générative", "École Polytechnique Exed", "France", 1, "M1", 0, "ip", 69, 14400, "Pilotage de projet IA générative", "Projet", "Certificat d'établissement, éligible CPF", 4, "Chefs de projet, DSI", "https://exed.polytechnique.edu/formations/data/IA/ia-generative"], ["École Polytechnique – AI for Business", "École Polytechnique Exed", "France", 1, "M1", 0, "ip", 51, 11100, "Pilotage / stratégie", "Projet", "Certificat d'établissement, éligible CPF", 4, "Managers", "https://exed.polytechnique.edu/formations/data/IA/ai-for-business"], ["École Polytechnique – Diriger avec la Data et l'IA", "École Polytechnique Exed", "France", 1, "L3", 0, "ip", 15, 4680, "Stratégie data & IA", "Assiduité + feuille de route", "Certificat d'établissement, éligible CPF", 3, "Dirigeants", "https://dogfinance.com/ec/ecole-polytechnique-executive-education/programmes/executive-certificat---diriger-avec-la-data-et-l-intelligence-artificielle"], ["Télécom Paris / ENSTA – CES Intelligence artificielle", "Télécom Paris & ENSTA Paris", "France", 1, "M2", 0, "ip", 182, 12500, "Technique avancée (expert)", "Examens + projet", "Formation certifiante, éligible CPF", 5, "Ingénieurs, data scientists", "https://executive-education.telecom-paris.fr/printpdf/10231"], ["Télécom Paris – CES Data Architect (MLOps, IA générative)", "Télécom Paris", "France", 1, "M2", 0, "ip", 182, 12500, "Technique (MLOps, architecture)", "Examens + projet", "Blocs du titre RNCP40235, éligible CPF", 4, "Ingénieurs data", "https://executive-education.telecom-paris.fr/print/10229"], ["Télécom Paris – CES IA et science des données pour managers", "Télécom Paris", "France", 1, "M1", 0, "ip", 84, 11900, "Pilotage / stratégie", "Projet", "Blocs du titre RNCP40235, éligible CPF", 4, "Managers, décideurs", "https://executive-education.telecom-paris.fr/print/11685"], ["ENSAE-ENSAI (CEPE) – Certificat en Intelligence Artificielle", "ENSAE-ENSAI Formation continue", "France", 1, "M2", 0, "ip", 126, 9950, "Technique avancée (deep learning, LLM, agents)", "Projet", "Certificat d'établissement", 4, "Data scientists, statisticiens", "https://www.ensae.org/en/news/certificate-in-artificial-intelligence-3296"], ["ENSAE-ENSAI (CEPE) – Certificat de Data Scientist", "ENSAE-ENSAI Formation continue", "France", 1, "M1", 0, "ip", 126, null, "Technique (data science)", "Projet", "Certificat d'établissement, éligible CPF", 4, "Analystes, statisticiens", "https://www.lecepe.fr/certificats/data-scientist/"], ["HEC Paris – AI for Business Transformation", "HEC Paris", "France", 1, "M1", 0, "ip", 84, 17900, "Stratégie / transformation", "Projet de groupe + devoir écrit", "Certificat exécutif HEC", 4, "Dirigeants, décideurs", "https://www.hec.edu/fr/executive-education/ai-business-transformation"], ["HEC Paris – Activating AI for Business", "HEC Paris", "France", 1, "L1", 0, "ip", 14, 3100, "Acculturation stratégique", "Deux études de cas", "Attestation", 3, "Managers", "https://www.hec.edu/fr/executive-education/activating-ai-business-en-francais"], ["HEC Paris – Machine Learning & AI in Finance", "HEC Paris", "France", 1, "M1", 0, "ip", 84, null, "Technique sectorielle (finance)", "Projet", "Certificat exécutif HEC", 4, "Professionnels de la finance", "https://www.hec.edu/fr/executive-education/machine-learning-ai-finance"], ["CentraleSupélec – Executive Certificate IA & Sciences des données", "CentraleSupélec Exed", "France", 1, "M2", 0, "fu", 112, 8650, "Technique (data science, IA)", "Rapport + soutenance devant jury", "RS7102, valide jusqu'en 2030", 4, "R&D, data scientists", "https://www.francecompetences.fr/recherche/RS/7102"], ["ESSEC – IA & leadership", "ESSEC Business School", "France", 1, "L3", 0, "fu", 37, null, "Pilotage / stratégie", "Évaluation des compétences", "Certificat ESSEC + bloc RNCP", 3, "Managers", "https://www.essec.edu/en/program/ai-leadership/"], ["INSEAD – AI for Business", "INSEAD", "France", 1, "L3", 0, "fu", 35, 11600, "Stratégie", "Assiduité", "Attestation", 3, "Dirigeants", "https://www.insead.edu/executive-education/ai-for-business-programme"], ["INSEAD – Transforming Your Business with AI", "INSEAD", "France", 1, "L2", 0, "fu", 25, 2100, "Stratégie", "Projet d'action", "Certificat en ligne INSEAD", 3, "Managers", "https://www.insead.edu/executive-education/open-online-programmes/transform-business-ai"], ["MIT – Professional Certificate in ML & AI", "MIT Professional Education", "États-Unis", 1, "M1", 0, "iu", 112, 15480, "Technique", "Assiduité (16 jours)", "Certificate + CEU", 4, "Ingénieurs", "https://professional.mit.edu/course-catalog/professional-certificate-program-machine-learning-artificial-intelligence-0"], ["Stanford – AI Professional Program", "Stanford Online", "États-Unis", 1, "M1", 1, "iu", 300, 4515, "Technique (ML, NLP)", "Devoirs notés", "Professional certificate", 4, "Ingénieurs", "https://hackr.io/blog/stanford-ai-professional-program"], ["Stanford GSB – Harnessing AI for Breakthrough Innovation", "Stanford GSB", "États-Unis", 1, "L3", 0, "iu", 42, 15050, "Stratégie", "Assiduité", "Certificate of completion", 3, "Dirigeants", "https://www.gsb.stanford.edu/exec-ed/programs/harnessing-ai-breakthrough-innovation-strategic-impact"], ["UC Berkeley – Professional Certificate in ML and AI", "UC Berkeley Exec Ed", "États-Unis", 1, "L3", 1, "iu", 450, 6859, "Technique appliquée", "Projets", "Certificate of completion", 3, "Reconversion", "https://executive.berkeley.edu/programs/professional-certificate-machine-learning-and-artificial-intelligence"], ["UC Berkeley – Agentic AI", "UC Berkeley Exec Ed", "États-Unis", 1, "L2", 0, "iu", 30, 3053, "Stratégie", "Assiduité", "Certificate of completion", 3, "Managers", "https://executive.berkeley.edu/programs/agentic-ai-strategy-applications-and-organizational-impact"], ["Oxford Saïd – Oxford Artificial Intelligence Programme", "University of Oxford", "Royaume-Uni", 1, "L2", 0, "iu", 50, 2818, "Acculturation / stratégie", "Devoirs hebdomadaires", "Certificate of attendance", 3, "Managers", "https://www.sbs.ox.ac.uk/programmes/online-learning/oxford-artificial-intelligence-programme"], ["Oxford Saïd – Generative and Agentic AI Programme", "University of Oxford", "Royaume-Uni", 1, "L2", 0, "iu", 20, 1725, "Stratégie", "Modules en ligne", "Certificate of completion", 3, "Managers", "https://www.sbs.ox.ac.uk/programmes/online-learning/oxford-generative-and-agentic-ai-programme"], ["Imperial College – Professional Certificate in ML and AI", "Imperial College Business School", "Royaume-Uni", 1, "L3", 0, "iu", 200, 4829, "Technique appliquée", "Projets + portfolio", "Digital certificate, non crédité", 3, "Ingénieurs, analystes", "https://www.imperial.ac.uk/business-school/executive-education/technology-analytics-data-science/professional-certificate-machine-learning-and-artificial-intelligence-programme/online/"], ["Cambridge Judge – Generative AI: From Hype to Business Impact", "University of Cambridge", "Royaume-Uni", 1, "L2", 0, "iu", 28, 6900, "Stratégie", "Assiduité", "Certificate of completion", 3, "Dirigeants", "https://www.jbs.cam.ac.uk/executive-education/artificial-intelligence-ai/generative-ai/"], ["Cambridge Judge – AI-driven Transformation for Executives", "University of Cambridge", "Royaume-Uni", 1, "L2", 0, "iu", 60, 4600, "Stratégie / transformation", "Modules en ligne", "Certificate of completion", 3, "Dirigeants", "https://www.jbs.cam.ac.uk/executive-education/artificial-intelligence-ai/"], ["Harvard Business School Online – AI Essentials for Business", "Harvard Business School Online", "États-Unis", 1, "L2", 1, "iu", 25, 1676, "Acculturation stratégique", "Exercices en ligne", "Certificate of completion", 3, "Managers", "https://pll.harvard.edu/course/ai-essentials-business"], ["Harvard Kennedy School – Generative AI", "Harvard Kennedy School", "États-Unis", 1, "L1", 1, "iu", 30, 1716, "Usage / acculturation", "Exercices en ligne", "Certificate of completion", 3, "Cadres, secteur public", "https://pll.harvard.edu/subject/artificial-intelligence"], ["Cornell – Applied Machine Learning and AI", "eCornell", "États-Unis", 1, "L3", 1, "iu", 150, 3225, "Technique appliquée", "Projets", "Certificate Cornell", 3, "Ingénieurs, analystes", "https://ecornell.cornell.edu/"], ["NTU – Executive Certificate in AI-Led Enterprise Transformation", "Nanyang Technological University", "Singapour", 1, "L3", 0, "iu", null, 4316, "Stratégie / transformation", "Assiduité + évaluation", "Executive certificate", 3, "Dirigeants", "https://www.ntu.edu.sg/pace/for-individuals/professional-certificates/executive-certificate-in-ai-led-enterprise-transformation"], ["Mines Paris-PSL × DataScientest – Machine Learning Engineer", "DataScientest avec Mines Paris-PSL", "France", 2, "M2", 1, "fo", 715, 12990, "Technique (ML engineering)", "Projets + période en entreprise", "Titre RNCP niveau 7, éligible CPF", 4, "Reconversion, ingénieurs", "https://www.je-change-de-metier.com/formation/datascientest-machine-learning-engineer"], ["DataScientest × Mines Paris – Data Scientist", "DataScientest avec Mines Paris-PSL", "France", 2, "M1", 1, "fo", 400, 7190, "Technique (data science, ML)", "Projets", "Blocs RNCP niveau 7, éligible CPF", 4, "Reconversion", "https://www.orsys.fr/en/formation/4DB"], ["OpenClassrooms – AI Engineer", "OpenClassrooms", "France", 2, "M2", 1, "fo", 600, 7200, "Technique (ML en production)", "Projets + soutenance", "Titre RNCP39775 niveau 7", 3, "Reconversion, alternants", "https://openclassrooms.com/fr/paths/188-developpeur-en-intelligence-artificielle"], ["Le Wagon – AI Software Development", "Le Wagon", "France", 2, "L2", 1, "fo", 400, null, "Développement web + intégration IA", "Projets", "Certificat Le Wagon", 3, "Reconversion", "https://www.lewagon.com/paris/program"], ["Certification Pix (dont compétences IA)", "Pix (GIP, État)", "France", 3, "Pré-bac / L1", 4, "fe", 2, 0, "Littératie numérique", "Test adaptatif surveillé", "Certification d'État (DigComp)", 3, "Élèves, étudiants, salariés", "https://www.service-public.gouv.fr/particuliers/vosdroits/F22720"], ["RS6776 – Usage responsable de l'IA générative", "Inkréa + organismes habilités", "France", 3, "Bac", 1, "fo", 21, 2000, "Usage de l'IA générative", "Mise en situation", "Répertoire spécifique, éligible CPF", 2, "Salariés non techniques", "https://hackceleration.com/fr/formation/meilleure/ia-generative"], ["RS7232 – IA générative et efficacité professionnelle", "CCI France + organismes habilités", "France", 3, "Bac", 1, "fe", 21, null, "Usage de l'IA générative", "Oral sur 3 cas d'usage", "Répertoire spécifique, éligible CPF", 3, "Salariés non techniques", "https://www.francecompetences.fr/recherche/rs/7232"], ["IAPP – AI Governance Professional (AIGP)", "IAPP", "International", 4, "M1", 1, "io", 30, 687, "Gouvernance IA, AI Act", "Examen surveillé (100 QCM)", "Certification IAPP", 4, "Juristes, DPO, conformité", "https://iapp.org/certify/aigp-candidate-handbook"], ["ISACA – Advanced in AI Audit (AAIA)", "ISACA", "International", 4, "M2", 0, "io", 40, 515, "Audit des systèmes d'IA", "Examen surveillé", "Certification ISACA", 4, "Auditeurs IT", "https://www.isaca.org/credentialing/aaia"], ["ISACA – Advanced in AI Security Management (AAISM)", "ISACA", "International", 4, "M2", 0, "io", 40, 515, "Sécurité de l'IA", "Examen surveillé", "Certification ISACA", 4, "Responsables sécurité", "https://www.isaca.org/credentialing/aaism"], ["ISACA – Advanced in AI Risk (AAIR)", "ISACA", "International", 4, "M2", 0, "io", 40, 515, "Gestion des risques IA", "Examen surveillé", "Certification ISACA", 4, "Risk managers", "https://www.isaca.org/credentialing/aair"], ["PECB – ISO/IEC 42001 Lead Implementer", "PECB, via ORSYS", "France", 4, "M1", 0, "io", 35, 4480, "Système de management de l'IA", "Examen PECB", "Certification de personne PECB", 4, "Conformité, qualité, DSI", "https://www.orsys.fr/ContentV11/doc/pdf/pdc/fra_fr_IMI.pdf"], ["BSI – ISO/IEC 42001 Lead Implementer", "BSI", "Royaume-Uni", 4, "M1", 0, "io", 28, 2845, "Système de management de l'IA", "Examen BSI", "Certification BSI", 4, "Conformité, qualité", "https://www.bsigroup.com/fr-FR/training-courses/international-isoiec-42001-lead-implementer-training-course/"], ["AFNOR – Auditeur ICA ISO 42001", "AFNOR", "France", 4, "M1", 0, "fo", 35, null, "Audit d'un système de management de l'IA", "Examen de certification", "Certification d'auditeur ICA", 4, "Auditeurs", "https://competences.afnor.org/formations/auditeur-ica-iso-42001"], ["PMI – Certified Professional in Managing AI", "PMI", "International", 4, "L3", 1, "io", 21, 773, "Gestion de projet IA", "Examen", "Certification PMI", 4, "Chefs de projet", "https://www.4pmti.com/?p=1006207"], ["AIActTPro – EU AI Act Trained Professional", "Cyber Risk GmbH", "Suisse", 4, "L2", 1, "io", null, 255, "Conformité AI Act", "Examen à livre ouvert", "Certification privée", 2, "Juristes, conformité", "https://www.artificial-intelligence-act.com/"], ["Fraunhofer – Data Scientist Specialized in the EU AI Act", "Fraunhofer", "Allemagne", 4, "M1", 0, "io", null, 550, "Conformité AI Act côté technique", "Examen (ISO 17024)", "Certification ISO 17024", 4, "Data scientists", "https://www.personenzertifizierung.fraunhofer.de/en/certificates/data-science-certificates/EU-AI-Act.html"], ["Fraunhofer – Certified Data Scientist Basic Level", "Fraunhofer Big Data and AI Alliance", "Allemagne", 5, "M1", 0, "io", 42, 4950, "Technique (data science)", "Examen (ISO 17024)", "Certification ISO 17024", 4, "Ingénieurs, analystes", "https://www.iese.fraunhofer.de/en/training/dsys/data-scientist.html"], ["BCS – Foundation Certificate in Artificial Intelligence", "BCS", "Royaume-Uni", 5, "L1", 1, "io", 30, 115, "Fondamentaux IA et éthique", "Examen surveillé", "Certification BCS", 3, "Managers, consultants", "https://bcs.org/qualifications-and-certifications/certifications-for-professionals/artificial-intelligence-ai-certifications/bcs-foundation-certificate-in-artificial-intelligence"], ["CertNexus – Certified AI Practitioner", "CertNexus", "États-Unis", 5, "L3", 0, "io", 40, 316, "Technique ML neutre", "Examen surveillé", "Certification CertNexus", 3, "Développeurs, data analysts", "https://www.edusum.com/certnexus/certnexus-caip-exam-syllabus"], ["Microsoft – AB-730 AI Business Professional", "Microsoft", "États-Unis", 6, "Bac", 1, "io", 15, 85, "Usage (Copilot, Microsoft 365)", "Examen surveillé", "Certification Microsoft", 3, "Salariés non techniques", "https://learn.microsoft.com/en-us/credentials/certifications/exams/ab-730"], ["Microsoft – AB-731 AI Transformation Leader", "Microsoft", "États-Unis", 6, "L2", 1, "io", 15, 85, "Pilotage de la transformation IA", "Examen surveillé", "Certification Microsoft", 3, "Décideurs", "https://learn.microsoft.com/credentials/certifications/ai-transformation-leader"], ["Microsoft – AI-901 Azure AI Fundamentals", "Microsoft", "États-Unis", 6, "L1", 1, "io", 20, 85, "Fondamentaux IA (Azure)", "Examen surveillé", "Certification Microsoft", 3, "Débutants, profils IT", "https://open-exam-prep.com/blog/azure-ai-900-vs-ai-901-which-exam-2026"], ["Microsoft – AI-103 Azure AI Apps and Agents Developer", "Microsoft", "États-Unis", 6, "L3", 1, "io", 60, 142, "Technique (apps, agents, RAG)", "Examen surveillé", "Certification Microsoft", 4, "Développeurs", "https://www.bigeye.com/blog/best-ai-certifications-in-2026"], ["AWS – Certified AI Practitioner", "Amazon Web Services", "États-Unis", 6, "L1", 1, "io", 50, 86, "Fondamentaux IA et IA générative", "Examen surveillé", "Certification AWS", 3, "Profils non techniques", "https://www.bigeye.com/blog/best-ai-certifications-in-2026"], ["AWS – Machine Learning Engineer Associate", "Amazon Web Services", "États-Unis", 6, "M1", 1, "io", 80, 129, "Technique (pipelines ML)", "Examen surveillé", "Certification AWS", 4, "Ingénieurs ML", "https://www.bigeye.com/blog/best-ai-certifications-in-2026"], ["Google Cloud – Generative AI Leader", "Google Cloud", "États-Unis", 6, "L1", 1, "io", 10, 85, "Stratégie IA générative", "Examen surveillé", "Certification Google Cloud", 3, "Décideurs", "https://cloud.google.com/learn/certification/generative-ai-leader"], ["Google Cloud – Professional Machine Learning Engineer", "Google Cloud", "États-Unis", 6, "M2", 1, "io", 100, 172, "Technique avancée", "Examen surveillé", "Certification Google Cloud", 4, "Ingénieurs ML", "https://www.bigeye.com/blog/best-ai-certifications-in-2026"], ["NVIDIA – NCA Generative AI LLMs", "NVIDIA", "États-Unis", 6, "L3", 1, "io", 40, 108, "Technique LLM (entrée)", "Examen surveillé", "Certification NVIDIA", 3, "Développeurs", "https://www.bigeye.com/blog/best-ai-certifications-in-2026"], ["NVIDIA – NCP Agentic AI", "NVIDIA", "États-Unis", 6, "M1", 1, "io", 80, 172, "Technique avancée (agents)", "Examen surveillé", "Certification NVIDIA", 4, "Ingénieurs IA", "https://www.bigeye.com/blog/best-ai-certifications-in-2026"], ["Databricks – Generative AI Engineer Associate", "Databricks", "États-Unis", 6, "L3", 1, "io", 40, 172, "Technique (RAG, agents)", "Examen surveillé", "Certification Databricks", 3, "Ingénieurs data / IA", "https://www.databricks.com/learn/certification/genai-engineer-associate"], ["Salesforce – Certified Agentforce Specialist", "Salesforce", "États-Unis", 6, "L2", 1, "io", 40, 172, "Agents IA dans le CRM", "Examen surveillé", "Certification Salesforce", 3, "Administrateurs Salesforce", "https://www.certcrush.app/blog/agentforce-specialist-certification-2026-cost-pass-mark"], ["Oracle – OCI AI Foundations Associate", "Oracle", "États-Unis", 6, "L1", 1, "io", 10, 0, "Fondamentaux IA", "Examen en ligne", "Certification Oracle", 2, "Débutants", "https://blogs.oracle.com/oracleuniversity/oci-certification-learning-paths-and-exams-2026-updates-now-available"], ["Oracle – Agentic AI Foundations Associate", "Oracle", "États-Unis", 6, "L1", 1, "io", 10, 0, "Fondamentaux des agents IA", "Examen en ligne", "Certification Oracle", 2, "Débutants", "https://blogs.oracle.com/oracleuniversity/oci-certification-learning-paths-and-exams-2026-updates-now-available"], ["Elements of AI", "Université d'Helsinki & MinnaLearn", "Finlande", 7, "Bac", 4, "iu", 30, 0, "Acculturation", "Exercices + évaluation par les pairs", "Attestation", 3, "Grand public", "https://www.elementsofai.com/"], ["Building AI", "Université d'Helsinki & MinnaLearn", "Finlande", 7, "L1", 1, "iu", 50, 0, "Fondamentaux algorithmiques", "Exercices", "Attestation", 3, "Débutants techniques", "https://digital-skills-jobs.europa.eu/en/learning-space/training-catalogue/building-ai"], ["Harvard CS50 – Introduction to AI with Python", "Harvard University (CS50)", "États-Unis", 7, "L2", 1, "iu", 70, 0, "Technique d'introduction", "Projets corrigés automatiquement", "Certificat CS50 gratuit", 3, "Étudiants, développeurs", "https://cs50.harvard.edu/ai/"], ["DeepLearning.AI & Stanford – Machine Learning Specialization", "DeepLearning.AI (Coursera)", "États-Unis", 7, "L2", 1, "io", 90, 129, "Fondamentaux techniques du ML", "Quiz + labs", "Certificat Coursera", 2, "Débutants techniques", "https://www.bigeye.com/blog/best-ai-certifications-in-2026"], ["DeepLearning.AI – AI for Everyone", "DeepLearning.AI (Coursera)", "États-Unis", 7, "Bac", 1, "io", 6, 42, "Acculturation", "Quiz", "Certificat Coursera", 2, "Grand public", "https://www.deeplearning.ai/courses/ai-for-everyone/"], ["Google – AI Essentials", "Google (Coursera)", "États-Unis", 7, "Bac", 1, "io", 10, 42, "Usage", "Quiz", "Certificat Coursera", 1, "Grand public", "https://www.bigeye.com/blog/best-ai-certifications-in-2026"], ["IBM – AI Engineering Professional Certificate", "IBM (Coursera)", "États-Unis", 7, "L3", 1, "io", 120, 215, "Technique (deep learning, déploiement)", "Quiz + labs", "Certificat Coursera", 2, "Développeurs", "https://www.bigeye.com/blog/best-ai-certifications-in-2026"], ["Anthropic Academy", "Anthropic", "États-Unis", 7, "Bac", 1, "io", 5, 0, "Usage", "Quiz", "Attestation", 1, "Salariés, développeurs", "https://www.anthropic.com/learn"], ["Hi! PARIS – Data Bootcamp (pré-rentrée)", "Hi! PARIS (IP Paris & HEC)", "France", 8, "L3", 2, "ip", 35, null, "Fondamentaux data science & Python", "Mini-projet data", "Pas de certificat public", 3, "Étudiants de licence, master, MBA", "https://hi-paris.fr/education/"], ["Hi! PARIS – Hi!ckathon", "Hi! PARIS", "France", 8, "M1", 2, "ip", 40, null, "Projet data appliqué en équipe", "Jury de compétition", "Classement et prix", 2, "Étudiants IP Paris, HEC et partenaires", "https://hi-paris.fr/education/hickathon/"], ["Hi! PARIS – Summer School AI & Data", "Hi! PARIS", "France", 8, "D", 2, "ip", null, null, "Recherche (cours avancés)", "Assiduité", "Attestation de participation", 3, "Doctorants, post-docs, masters", "https://hi-paris.fr/education/"], ["Hi! PARIS / HEC – Programme lycéens IA", "HEC Paris / Hi! PARIS", "France", 8, "Pré-bac", 3, "ip", null, null, "Acculturation et usage (mentor IA)", "Projet d'équipe", "Certificat de fin de programme", 2, "Lycéens (~500 l'an dernier)", null], ["HEC Paris Youth – IA, Leadership et Pensée Critique", "HEC Paris", "France", 8, "Pré-bac", 3, "ip", 21, null, "Acculturation & esprit critique", "Assiduité", "Certificate of Participation", 2, "Lycéens", "https://www.hec.edu/en/hec-academy/youth-school/ia-leadership-et-pensee-critique"], ["HEC × École Polytechnique – Certificat Data for Management", "HEC Paris & École Polytechnique", "France", 8, "M1", 2, "ip", 130, null, "Data & IA pour managers", "Business challenge (45 h)", "Certificat HEC / X", 3, "Étudiants de master", "https://www.hec.edu/en/data-science-ai-managers"], ["HEC Paris – AI Entrepreneurship Certificate", "HEC Paris", "France", 8, "M1", 2, "ip", null, null, "Entrepreneuriat IA", "Pitch devant jury", "Certificat HEC", 3, "Étudiants", "https://www.hec.edu/en/ai-entrepreneurship-certificate"], ["HEC Paris Summer School – Data Science & AI", "HEC Paris", "France", 8, "L3", 2, "ip", 60, 3500, "Data science & IA pour le business", "Évaluation de cours", "Certificat de summer school", 3, "Étudiants internationaux", "https://www.hec.edu/en/hec-academy/summer-school/data-science-and-ai/program-fees"], ["École Polytechnique – Cours IA obligatoire (2A)", "École Polytechnique", "France", 8, "L3", 2, "ip", null, 0, "Fondamentaux du ML + IA pour la recherche", "Examen du cours", "Crédits du diplôme d'ingénieur", 5, "Tous les élèves de 2A", "https://www.polytechnique.edu/en/news/new-mandatory-course-ai-cycle-ingenieur-polytechnicien-program-students"], ["Université Paris-Saclay – BrevetAI.fr", "Université Paris-Saclay / ENS Paris-Saclay", "France", 8, "L1", 4, "fu", 20, 0, "Acculturation / décryptage de l'IA", "Parcours notés", "Micro-certification ou ECTS", 3, "Étudiants, lycéens, citoyens", "https://www.universite-paris-saclay.fr/actualites/brevetaifr-linstitut-dataia-de-luniversite-paris-saclay-deploie-une-formation-pour-mieux-decrypter-lia"], ["Paris 1 Panthéon-Sorbonne – Collège de l'IA (DU)", "Université Paris 1", "France", 8, "L3", 2, "fu", 200, null, "IA pour les sciences humaines et sociales", "Grand oral sur projet", "Diplôme d'université", 4, "Étudiants de licence", "https://www.pantheonsorbonne.fr/actualite/le-college-de-lia-formation-inedite-tous-etudiants-la-licence"], ["Université Côte d'Azur (EFELIA) – Mineure IA", "Université Côte d'Azur", "France", 8, "L2", 2, "fu", null, 0, "Introduction au deep learning", "Examens", "ECTS intégrés au diplôme", 4, "Étudiants hors informatique", "https://univ-cotedazur.fr/efelia-cote-dazur/programmes-dia-pour-les-etudiant-e-s"], ["Université Grenoble Alpes – Certification Cœur IA", "Université Grenoble Alpes", "France", 1, "M1", 0, "fu", 84, 4500, "Technique (data science, ML)", "Mémoire écrit et/ou soutenu", "Certificat UGA, éligible CPF", 4, "Ingénieurs, chefs de projet", "https://formations.univ-grenoble-alpes.fr/plugins/odf-web/odf/_content/program-certification-coeur-ia/Certification%20Coeur%20IA.pdf"], ["Pix – Parcours IA (4e, 2de, CAP)", "Pix / Éducation nationale", "France", 8, "Pré-bac", 3, "fe", 1, 0, "Acculturation", "Diagnostic + modules courts", "Non certifiant", 2, "Collégiens, lycéens", "https://www.banquedesterritoires.fr/pix-lance-des-parcours-obligatoires-sur-lintelligence-artificielle-pour-15-million-deleves-des-2026"], ["Commission européenne – Certificat IA (élèves de 15 ans)", "Commission européenne", "Union européenne", 8, "Pré-bac", 3, "io", null, 0, "Acculturation, esprit critique", "À définir", "Certificat européen (en projet)", null, "Élèves de 15 ans", "https://clubic.com//actualite-637933-l-union-europeenne-prepare-un-certificat-sur-l-ia-pour-les-eleves-de-15-ans.html"], ["Projet – Certificat IA multiniveaux Hi! PARIS", "Hi! PARIS (comité Hi! PACE)", "France", 8, "Pré-bac → M2", 4, "ip", null, null, "Multiniveau (acculturation → expertise)", "Open Badges (à définir)", "À définir", null, "Lycéens, étudiants, entreprises", null], ["MIAI Cluster (Grenoble) – Labels AI & Application et AI Core", "Université Grenoble Alpes / MIAI Cluster", "France", 8, "M1", 2, "fu", null, 0, "Savoir-agir opérationnel en IA, appliqué ou en conception", "Cursus certifié par le cluster (16 AI Core, 17 AI & Application)", "Label IA attaché au cursus, valorisable par l'étudiant", 4, "Étudiants de master et d'école d'ingénieurs", "https://miai-cluster.univ-grenoble-alpes.fr/education/ai-labels-/"], ["IÉSEG – Open Badge Generative AI for IESEG students", "IÉSEG School of Management", "France", 8, "L1", 2, "fu", null, 0, "Concepts clés et usage responsable de l'IA générative", "Non précisé", "Open Badge (Open Badge Factory, depuis janv. 2026)", 2, "Étudiants IÉSEG", "https://openbadgefactory.com/obv3/credentials/af24b1df599666cc218c32b49fe11777aec94d5f.html"]];
+const CATS=["Académique – crédits / diplôme","Académique – executive education","Titre RNCP / bootcamp","France – RS / CPF / État","Gouvernance, risque & conformité","Certification indépendante","Éditeur / cloud","MOOC & gratuit","Élèves & étudiants (formation initiale)"];
+const ACC=["Professionnels uniquement","Ouvert à tous (dont étudiants)","Étudiants","Élèves (pré-bac)","Élèves & étudiants"];
+const PER={ip:"IP Paris / HEC (Hi! PARIS)",fu:"France – université / école",fe:"France – État / public",fo:"France – organisme non académique",iu:"International – université / école",io:"International – organisme non académique"};
+const GROUPS=[{k:"ip",name:"IP Paris & co (Hi! PARIS)",c:"var(--pink)"},{k:"fr",name:"Reste de la France",c:"var(--fr)"},{k:"int",name:"International",c:"var(--int)"}];
+const ACCG=[{name:"Professionnels uniquement",c:"var(--int)"},{name:"Ouvert à tous, dont étudiants",c:"var(--open)"},{name:"Réservé aux élèves ou étudiants",c:"var(--pink)"}];
+const SER=[[1,"Attestation de suivi","émetteur peu reconnu, pas d'évaluation réelle"],[2,"Évaluation légère","quiz en ligne, examen à livre ouvert, certification commerciale peu reconnue"],[3,"Reconnu mais peu évalué","institution reconnue avec assiduité seule, ou examen éditeur d'entrée de gamme"],[4,"Évaluation indépendante","examen surveillé, ou certificat académique évalué (projet, jury)"],[5,"Crédits ou diplôme","ECTS, unités ou diplôme, examens notés, institution de premier plan"]];
+const LEV=["Pré-bac","Bac","L1","L2","L3","M1","M2","D"];
+const LX={"Pré-bac / L1":1};
+const D=RAW.map((r,i)=>({i,name:r[0],inst:r[1],pays:r[2],cat:CATS[r[3]],ci:r[3],lmd:r[4],acc:r[5],per:PER[r[6]],g:r[6]==="ip"?"ip":r[6][0]==="f"?"fr":"int",h:r[7],p:r[8],exp:r[9],ev:r[10],reco:r[11],s:r[12],pub:r[13],url:r[14],lx:r[4] in LX?LX[r[4]]:LEV.indexOf(r[4]),accG:r[5]===0?0:r[5]===1?1:2}));
+
+// hours from price: price ÷ median hourly price of the certificate's family
+const FAM=[{k:"exam",name:"Examens de certification (éditeurs, gouvernance, indépendants)",cats:[4,5,6],c:"#e0a100"},{k:"mooc",name:"MOOC",cats:[7],c:"var(--int)"},{k:"dip",name:"Diplômes, crédits ECTS, titres RNCP",cats:[0,2],c:"#16a394"},{k:"exec",name:"Formations courtes payantes (executive, RS, summer school)",cats:[1,3,8],c:"var(--fr)"}];
+const famOf=d=>FAM.find(f=>f.cats.includes(d.ci));
+const med=a=>{const b=a.slice().sort((x,y)=>x-y),m=b.length>>1;return b.length%2?b[m]:(b[m-1]+b[m])/2};
+const fitSet=D.filter(d=>d.h!=null&&d.p>0);
+FAM.forEach(f=>{const m=fitSet.filter(d=>famOf(d)===f);f.n=m.length;f.eph=med(m.map(d=>d.p/d.h));f.lo=Math.min(...m.map(d=>d.p/d.h));f.hi=Math.max(...m.map(d=>d.p/d.h));f.pmin=Math.min(...m.map(d=>d.p));f.pmax=Math.max(...m.map(d=>d.p))});
+const lin=(()=>{const n=fitSet.length,mx=fitSet.reduce((s,d)=>s+d.p,0)/n,my=fitSet.reduce((s,d)=>s+d.h,0)/n;let sxy=0,sxx=0,syy=0;fitSet.forEach(d=>{sxy+=(d.p-mx)*(d.h-my);sxx+=(d.p-mx)**2;syy+=(d.h-my)**2});return {r:sxy/Math.sqrt(sxx*syy)}})();
+D.forEach(d=>{if(d.h==null&&d.p>0)d.he=Math.max(1,d.p/famOf(d).eph)});
+const TIERS=/bigeye|hackr|clubic|je-change-de-metier|hackceleration|open-exam-prep|certcrush|edusum|4pmti|dogfinance|banquedesterritoires|orsys\.fr\/ContentV11|helsinki\.fi|ensae\.org\/en\/news|blogs\.oracle|service-public/;
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return ""}};
+const H=d=>d.h??(st.est?d.he:undefined)??null;
+
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+D.forEach(d=>{d.jx=(rnd()-.5)*.62;d.jz=(rnd()-.5)*.42;d.jy=(rnd()-.5)*.04});
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nf=v=>Math.round(v).toLocaleString("fr-FR");
+const fmtP=p=>p==null?"—":p===0?"Gratuit":nf(p)+" €";
+const fmtH=d=>d.h!=null?nf(d.h)+" h":d.he&&st.est?"≈ "+nf(d.he)+" h":"—";
+const st={view:3,size:"s",color:"p",groups:{ip:true,fr:true,int:true},stu:false,est:true,q:"",sel:D.findIndex(d=>d.name.startsWith("Hi! PARIS – Data Bootcamp")),hover:-1,yaw:-.62,pitch:.32,t:1,sort:{k:"lx",dir:1},tab:"carte"};
+
+// figures
+const open=D.filter(d=>d.acc>0),solidOpen=open.filter(d=>d.s>=4);
+const vend=solidOpen.filter(d=>/Éditeur|Gouvernance/.test(d.cat)).length;
+const frAcad=solidOpen.filter(d=>d.g!=="int"&&/Élèves|Académique/.test(d.cat));
+$("kpis").innerHTML=[[D.length,"certificats recensés"],[D.filter(d=>d.g==="ip").length,"portés par IP Paris & co",1],[open.length,"ouverts aux élèves ou étudiants"],[solidOpen.length,"à la fois ouverts et sérieux (≥ 4/5)"],[frAcad.length,"dont académiques français"]]
+ .map(([n,l,pk])=>`<div class="kpi"><div class="num${pk?" pk":""}">${n}</div><span>${l}</span></div>`).join("");
+$("lede").textContent=`Sur ${open.length} certificats ouverts aux élèves ou étudiants, ${solidOpen.length} seulement atteignent 4/5 en sérieux, dont ${vend} examens d'éditeurs ou de gouvernance. Les ${frAcad.length} académiques français de ce groupe sont réservés aux étudiants de leur établissement.`;
+
+// seriousness legends
+const serR=v=>2.5+v*1.6;
+$("serLeg").innerHTML=SER.map(([v,t])=>`<li><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="${serR(v)}" style="fill:var(--fr);fill-opacity:.8"/></svg><span><b>${v} · ${t}</b></span></li>`).join("");
+$("serLeg2").innerHTML=SER.map(([v,t,x])=>`<li><b>${v} · ${t}</b> : ${x}</li>`).join("");
+
+$("chips").innerHTML=GROUPS.map(g=>`<button class="chip" data-g="${g.k}" aria-pressed="true"><i style="background:${g.c}"></i>${esc(g.name)}</button>`).join("");
+const visible=d=>st.groups[d.g]&&(!st.stu||d.acc>0)&&(!st.q||(d.name+" "+d.inst+" "+d.pays).toLowerCase().includes(st.q));
+const colorOf=d=>st.color==="p"?GROUPS.find(g=>g.k===d.g).c:ACCG[d.accG].c;
+function legend(){
+  const items=st.color==="p"?GROUPS:ACCG;
+  $("legend").innerHTML=items.map(g=>`<span><i style="background:${g.c}"></i>${esc(g.name)}</span>`).join("")+(st.est?`<span><i class="est"></i>Heures estimées d'après le prix</span>`:"")+`<span>Taille : ${st.size==="s"?"sérieux":"prix en euros"}</span>`;
+}
+const press=(a,b,on)=>{$(a).setAttribute("aria-pressed",on);$(b).setAttribute("aria-pressed",!on)};
+
+// projection
+const fig=$("fig"),svg=$("svg"),tip=$("tip");
+const ny=h=>Math.log10(Math.max(1,h))/Math.log10(1200)*2-1;
+const nx=lx=>(lx+.5)/LEV.length*2-1;
+const nz=s=>s==null?1:1-(s-1)/2;
+let W=0,Hh=0,M={l:64,r:24,t:34,b:46},B={x0:-1,x1:1,y0:-1,y1:1};
+function raw(x,y,z){const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),cp=Math.cos(st.pitch),sp=Math.sin(st.pitch);const x1=x*cy+z*sy,z1=-x*sy+z*cy,y2=y*cp+z1*sp,z2=-y*sp+z1*cp,ps=1+st.t*(6/(6+z2)-1);return [x1*ps,y2*ps,z2]}
+function fit(){let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const a of[-1,1])for(const b of[-1,1])for(const c of[-1,1]){const r=raw(a,b,c);x0=Math.min(x0,r[0]);x1=Math.max(x1,r[0]);y0=Math.min(y0,r[1]);y1=Math.max(y1,r[1])}B={x0,x1,y0,y1}}
+function proj(x,y,z){const r=raw(x,y,z);return [M.l+(r[0]-B.x0)/(B.x1-B.x0)*(W-M.l-M.r),M.t+(B.y1-r[1])/(B.y1-B.y0)*(Hh-M.t-M.b),r[2]]}
+const P=(x,y,z)=>{const p=proj(x,y,z);return p[0].toFixed(1)+","+p[1].toFixed(1)};
+const line=(a,b,op)=>{const p=proj(...a),q=proj(...b);return `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" style="stroke:var(--grid)" stroke-opacity="${op}"/>`};
+function draw(){
+  if(st.tab!=="carte")return;
+  W=fig.clientWidth;Hh=fig.clientHeight;if(!W)return;
+  const small=W<520;M={l:small?44:64,r:small?12:24,t:34,b:46+st.t*14};fit();
+  let s="";
+  LEV.forEach((l,i)=>{if(i%2)return;const a=nx(i)-1/LEV.length,b=nx(i)+1/LEV.length;s+=`<polygon points="${P(a,-1,1)} ${P(b,-1,1)} ${P(b,1,1)} ${P(a,1,1)}" style="fill:var(--panel)"/>`});
+  if(st.t>.02){[1,2,3,4,5].forEach(v=>{s+=line([-1,-1,nz(v)],[1,-1,nz(v)],.7*st.t)});LEV.forEach((l,i)=>{s+=line([nx(i),-1,-1],[nx(i),-1,1],.5*st.t)})}
+  const TK=[1,3,10,30,100,300,1000];
+  TK.forEach(h=>{s+=line([-1,ny(h),1],[1,ny(h),1],.8);if(st.t>.02)s+=line([-1,ny(h),-1],[-1,ny(h),1],.8*st.t)});
+  [[[-1,-1,-1],[1,-1,-1]],[[-1,-1,-1],[-1,1,-1]],[[-1,-1,1],[1,-1,1]],[[-1,-1,1],[-1,1,1]],[[1,-1,-1],[1,-1,1]],[[-1,-1,-1],[-1,-1,1]],[[-1,1,1],[1,1,1]],[[1,-1,1],[1,1,1]],[[-1,1,-1],[-1,1,1]]].forEach(([a,b])=>{s+=line(a,b,1.6)});
+  const pts=D.filter(d=>H(d)!=null&&d.lx>=0).map(d=>{const p=proj(nx(d.lx)+d.jx*2/LEV.length,ny(H(d))+d.jy,Math.max(-1,Math.min(1,nz(d.s)+d.jz*.5)));return {d,x:p[0],y:p[1],z:p[2]}}).sort((a,b)=>b.z-a.z);
+  const maxP=Math.max(...D.map(d=>d.p||0));
+  pts.forEach(({d,x,y,z})=>{
+    const v=visible(d),est=d.h==null;
+    let r=st.size==="s"?(d.s==null?3:serR(d.s)):(d.p==null?3:3+Math.sqrt(d.p/maxP)*13);
+    r*=(1+.18*st.t*(-z));if(small)r*=.85;
+    const sel=d.i===st.sel,hov=d.i===st.hover,c=colorOf(d);
+    const fill=est?`fill:var(--bg);fill-opacity:${v?.9:.1}`:`fill:${c};fill-opacity:${v?(.65+.3*st.t*(1-(z+1)/2)):.07}`;
+    const stroke=sel||hov?`stroke:var(--ink);stroke-width:${sel?3:2}`:est?`stroke:${c};stroke-width:2;stroke-dasharray:3 2`:`stroke:var(--bg);stroke-width:.8`;
+    s+=`<circle data-i="${d.i}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${Math.max(2,r).toFixed(1)}" style="${fill};${stroke};stroke-opacity:${v?1:.15}"/>`;
+  });
+  LEV.forEach((l,i)=>{const p=proj(nx(i),-1,-1);s+=`<text x="${p[0]}" y="${p[1]+20}" text-anchor="middle">${l}</text>`});
+  const px=proj(st.t>.5?.2:0,-1,-1);s+=`<text class="ttl" x="${px[0]}" y="${Math.min(Hh-4,px[1]+(st.t>.5?48:40))}" text-anchor="${st.t>.5?"start":"middle"}">Niveau LMD estimé</text>`;
+  TK.forEach((h,j)=>{if(small&&j%2)return;const p=proj(-1,ny(h),1);s+=`<text x="${p[0]-8}" y="${p[1]+4}" text-anchor="end">${h}${small?"":" h"}</text>`});
+  const py=proj(-1,1,1);s+=`<text class="ttl" x="${Math.max(4,py[0]-40)}" y="${py[1]-12}">${small?"Heures":"Heures (échelle log)"}</text>`;
+  if(st.t>.3){[1,2,3,4,5].forEach(v=>{const p=proj(-1,-1,nz(v));s+=`<text x="${p[0]-8}" y="${p[1]+16}" text-anchor="end" opacity="${st.t}">${v}</text>`});
+    const pz=proj(-1,-1,0);s+=`<text class="ttl" opacity="${st.t}" x="${pz[0]-14}" y="${pz[1]+38}" text-anchor="end">Sérieux (5 = devant)</text>`}
+  svg.innerHTML=s;
+  if(st.hover>=0){const it=pts.find(p=>p.d.i===st.hover);if(it){const d=it.d;tip.innerHTML=`<b>${esc(d.name)}</b>${esc(d.lmd)} · ${fmtH(d)} · ${fmtP(d.p)} · ${d.s==null?"sérieux n.d.":d.s+"/5"}`;tip.style.opacity=1;tip.style.left=Math.min(W-tip.offsetWidth-8,Math.max(8,it.x+12))+"px";tip.style.top=Math.max(8,it.y-tip.offsetHeight-12)+"px"}}else tip.style.opacity=0;
+}
+const ro=new ResizeObserver(()=>draw());ro.observe(fig);
+
+let anim=null;
+function go(view){
+  st.view=view;press("v3","v2",view===3);$("hint").style.opacity=view===3?1:0;
+  const f={yaw:st.yaw,pitch:st.pitch,t:st.t},to=view===3?{yaw:-.62,pitch:.32,t:1}:{yaw:0,pitch:0,t:0};
+  const dur=matchMedia("(prefers-reduced-motion: reduce)").matches?0:900,t0=performance.now();cancelAnimationFrame(anim);
+  const step=now=>{let k=dur?Math.min(1,(now-t0)/dur):1;k=k<.5?4*k*k*k:1-((-2*k+2)**3)/2;st.yaw=f.yaw+(to.yaw-f.yaw)*k;st.pitch=f.pitch+(to.pitch-f.pitch)*k;st.t=f.t+(to.t-f.t)*k;draw();if(k<1)anim=requestAnimationFrame(step)};
+  anim=requestAnimationFrame(step);
+}
+$("v2").onclick=()=>go(2);$("v3").onclick=()=>go(3);
+$("sS").onclick=()=>{st.size="s";press("sS","sP",true);legend();draw()};
+$("sP").onclick=()=>{st.size="p";press("sS","sP",false);legend();draw()};
+$("cP").onclick=()=>{st.color="p";press("cP","cA",true);legend();refresh()};
+$("cA").onclick=()=>{st.color="a";press("cP","cA",false);legend();refresh()};
+$("chips").onclick=e=>{const b=e.target.closest("[data-g]");if(!b)return;st.groups[b.dataset.g]=!st.groups[b.dataset.g];b.setAttribute("aria-pressed",st.groups[b.dataset.g]);refresh()};
+$("stu").onclick=()=>{st.stu=!st.stu;$("stu").setAttribute("aria-pressed",st.stu);refresh()};
+$("est").onclick=()=>{st.est=!st.est;$("est").setAttribute("aria-pressed",st.est);legend();refresh();side()};
+$("q").oninput=e=>{st.q=e.target.value.trim().toLowerCase();refresh()};
+
+let drag=null;
+svg.addEventListener("pointerdown",e=>{if(st.view!==3)return;drag={x:e.clientX,y:e.clientY,yaw:st.yaw,pitch:st.pitch,moved:false};fig.classList.add("drag");svg.setPointerCapture(e.pointerId)});
+svg.addEventListener("pointermove",e=>{
+  if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>3)drag.moved=true;st.yaw=Math.max(-1.45,Math.min(1.45,drag.yaw+dx*.008));st.pitch=Math.max(-.2,Math.min(1.2,drag.pitch+dy*.006));st.hover=-1;draw();return}
+  const c=e.target.closest("circle[data-i]");const i=c?+c.dataset.i:-1;if(i!==st.hover){st.hover=i;draw()}});
+svg.addEventListener("pointerup",e=>{const was=drag&&drag.moved;drag=null;fig.classList.remove("drag");if(was)return;const el=document.elementFromPoint(e.clientX,e.clientY);const c=el&&el.closest("circle[data-i]");if(c)select(+c.dataset.i)});
+svg.addEventListener("pointerleave",()=>{if(!drag&&st.hover>=0){st.hover=-1;draw()}});
+
+function select(i){st.sel=i;side();draw();table()}
+function side(){
+  const d=D[st.sel];if(!d)return;const g=GROUPS.find(x=>x.k===d.g);
+  const stars=d.s==null?"non évalué":"●".repeat(d.s)+"○".repeat(5-d.s)+` <small>${esc(SER[d.s-1][1])}</small>`;
+  const vol=d.h!=null?esc(fmtH(d)):d.he?`≈ ${nf(d.he)} h <small>estimé : prix ÷ ${nf(famOf(d).eph)} €/h, prix horaire médian de sa famille</small>`:"non publié";
+  const rows=[["Niveau LMD",esc(d.lmd)],["Volume",vol],["Prix",esc(fmtP(d.p))],["Sérieux",`<span class="stars">${stars}</span>`],["Accès",esc(ACC[d.acc])],["Public",esc(d.pub)],["Expertise",esc(d.exp)],["Évaluation",esc(d.ev)],["Reconnaissance",esc(d.reco)],["Catégorie",esc(d.cat)],["Pays",esc(d.pays)]];
+  $("side").innerHTML=`<span class="tag" style="background:${g.k==="int"?"#5e7586":g.k==="fr"?"#004676":"#FF034D"}">${esc(g.name)}</span><h2>${esc(d.name)}</h2><p class="inst">${esc(d.inst)}</p><dl class="dl">${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>${d.url?`<a class="go" href="${esc(d.url)}" target="_blank" rel="noopener">${TIERS.test(d.url)?"Voir la source":"Voir la page du certificat"} <span aria-hidden="true">↗</span></a><p class="src">${esc(host(d.url))}${TIERS.test(d.url)?" · source secondaire : page officielle non trouvée ou non accessible":""}</p>`:`<p class="src">Pas de page publique : source interne.</p>`}${H(d)==null?`<p class="inst" style="margin-top:14px">Ni volume horaire ni prix exploitable : ce certificat n'est pas placé sur la carte.</p>`:""}`;
+}
+
+const COLS=[{k:"name",l:"Certificat"},{k:"inst",l:"Institution"},{k:"lx",l:"Niveau"},{k:"hh",l:"Heures"},{k:"p",l:"Prix"},{k:"s",l:"Sérieux"},{k:"acc",l:"Accès"},{k:"url",l:"Lien"}];
+function table(){
+  const rows=D.filter(visible).map(d=>(d.hh=H(d),d)).sort((a,b)=>{const k=st.sort.k;let x=a[k],y=b[k];if(x==null)return 1;if(y==null)return -1;return (typeof x==="string"?x.localeCompare(y,"fr"):x-y)*st.sort.dir});
+  $("thead").innerHTML=COLS.map(c=>`<th data-k="${c.k}" ${st.sort.k===c.k?`aria-sort="${st.sort.dir>0?"ascending":"descending"}"`:""}>${c.l}</th>`).join("");
+  $("tbody").innerHTML=rows.map(d=>`<tr data-i="${d.i}" class="${d.i===st.sel?"on":""}"><td data-l="Certificat"><span class="dot" style="background:${colorOf(d)}"></span>${esc(d.name)}</td><td data-l="Institution">${esc(d.inst)}</td><td data-l="Niveau">${esc(d.lmd)}</td><td class="n" data-l="Heures">${d.h==null&&d.hh?`<em>${fmtH(d)}</em>`:fmtH(d)}</td><td class="n" data-l="Prix">${fmtP(d.p)}</td><td class="n" data-l="Sérieux">${d.s==null?"—":d.s+"/5"}</td><td data-l="Accès">${esc(ACC[d.acc])}</td><td data-l="Lien">${d.url?`<a class="lk" href="${esc(d.url)}" target="_blank" rel="noopener" title="${esc(host(d.url))}">${TIERS.test(d.url)?"source":"page"}&nbsp;↗</a>`:"—"}</td></tr>`).join("");
+  $("count").textContent=`${rows.length} certificats affichés sur ${D.length}, avec les mêmes filtres que la carte. Les heures en italique sont estimées d'après le prix. Cliquer une ligne l'ouvre sur la carte ; « page » mène au site officiel, « source » à une source secondaire.`;
+}
+$("thead").onclick=e=>{const th=e.target.closest("th");if(!th)return;const k=th.dataset.k;st.sort=st.sort.k===k?{k,dir:-st.sort.dir}:{k,dir:k==="name"||k==="inst"?1:-1};table()};
+$("tbody").onclick=e=>{if(e.target.closest("a"))return;const tr=e.target.closest("tr[data-i]");if(tr){st.sel=+tr.dataset.i;location.hash="carte"}};
+// filters mirrored on the list tab
+$("lfil").innerHTML=GROUPS.map(g=>`<button class="chip" data-g="${g.k}" aria-pressed="true"><i style="background:${g.c}"></i>${esc(g.name)}</button>`).join("")+`<button class="chip" data-stu="1" aria-pressed="false"><i style="background:var(--open)"></i>Ouverts aux élèves ou étudiants</button>`;
+$("lfil").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.g){$("chips").querySelector(`[data-g="${b.dataset.g}"]`).click()}else $("stu").click()};
+function syncChips(){document.querySelectorAll("#lfil [data-g]").forEach(b=>b.setAttribute("aria-pressed",st.groups[b.dataset.g]));document.querySelector("#lfil [data-stu]").setAttribute("aria-pressed",st.stu)}
+
+function nohours(){
+  const m=D.filter(d=>(H(d)==null||d.lx<0)&&visible(d));
+  $("nohours").innerHTML=m.length?`Hors carte, faute de volume horaire et de prix exploitable (${m.length}) :<br>`+m.map(d=>`<button data-i="${d.i}" style="border-color:${colorOf(d)}">${esc(d.name)}</button>`).join(""):"";
+}
+$("nohours").onclick=e=>{const b=e.target.closest("button[data-i]");if(b)select(+b.dataset.i)};
+function refresh(){draw();table();nohours();syncChips()}
+
+// price × hours chart
+const ests=D.filter(d=>d.he);
+const ex=FAM.find(f=>f.k==="exam"),ee=FAM.find(f=>f.k==="exec"),dp=FAM.find(f=>f.k==="dip");
+$("regT").textContent=`Le prix suit le prix horaire de chaque famille, pas une droite : de ${nf(Math.min(...FAM.map(f=>f.eph)))} à ${nf(Math.max(...FAM.map(f=>f.eph)))} € l'heure en médiane`;
+$("regP").textContent=`Une seule droite explique mal les données (r = ${lin.r.toFixed(2).replace(".",",")} en linéaire). En échelles log, les certificats se rangent par famille le long de lignes de prix horaire constant : une heure coûte en médiane ${nf(ex.eph)} € pour un examen de certification, ${nf(dp.eph)} € dans un diplôme crédité et ${nf(ee.eph)} € en executive education, soit un écart d'environ ×${Math.round(ee.eph/ex.eph)}. Les ${ests.length} volumes manquants sont donc estimés avec le prix horaire médian de leur famille.`;
+$("famT").innerHTML=FAM.map(f=>`<tr><td><i style="background:${f.c}"></i>${esc(f.name)}</td><td>${f.n}</td><td>${nf(f.eph)} €/h</td><td>${nf(f.lo)}–${nf(f.hi)} €/h</td></tr>`).join("");
+let rlog=true;
+$("rl").onclick=()=>{rlog=true;press("rl","rn",true);rdraw()};$("rn").onclick=()=>{rlog=false;press("rl","rn",false);rdraw()};
+const rfig=$("rfig"),rsvg=$("rsvg");
+function rdraw(){
+  if(st.tab!=="methode")return;const w=rfig.clientWidth,h=rfig.clientHeight;if(!w)return;const sm=w<520,m={l:sm?46:58,r:sm?12:20,t:14,b:42};
+  const xd=rlog?[30,30000]:[0,20000],yd=rlog?[1,1500]:[0,1200];
+  const sc=(v,d,a,b)=>rlog?a+(Math.log10(v)-Math.log10(d[0]))/(Math.log10(d[1])-Math.log10(d[0]))*(b-a):a+(v-d[0])/(d[1]-d[0])*(b-a);
+  const X=v=>sc(Math.max(v,xd[0]||1e-9),xd,m.l,w-m.r),Y=v=>sc(Math.max(v,yd[0]||1e-9),yd,h-m.b,m.t);
+  let s="";
+  const yt=rlog?[1,3,10,30,100,300,1000]:[0,300,600,900,1200],xt=rlog?[100,1000,10000]:[0,5000,10000,15000,20000];
+  yt.forEach(v=>{s+=`<line x1="${m.l}" x2="${w-m.r}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:var(--grid)" stroke-opacity=".5"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end">${v}${sm?"":" h"}</text>`});
+  xt.forEach((v,j)=>{if(sm&&!rlog&&j%2)return;s+=`<text x="${X(v)}" y="${h-m.b+20}" text-anchor="middle">${v>=1000?v/1000+" k€":v+" €"}</text>`});
+  s+=`<text class="ttl" x="${w-m.r}" y="${h-4}" text-anchor="end">Prix</text><text class="ttl" x="${m.l}" y="${m.t+2}" dy="-2">Heures</text>`;
+  s+=`<defs><clipPath id="rc"><rect x="${m.l}" y="${m.t}" width="${w-m.l-m.r}" height="${h-m.t-m.b}"/></clipPath></defs><g clip-path="url(#rc)">`;
+  // iso hourly-price lines
+  const iso=[1,3,10,30,100,300];
+  iso.forEach(e=>{const p0=rlog?Math.max(xd[0],e*yd[0]):0,p1=Math.min(xd[1],e*yd[1]);s+=`<line x1="${X(p0)}" y1="${Y(p0/e)}" x2="${X(p1)}" y2="${Y(p1/e)}" style="stroke:var(--grid)" stroke-dasharray="4 4"/>`});
+  // family medians across their price range
+  FAM.forEach(f=>{s+=`<line x1="${X(f.pmin)}" y1="${Y(f.pmin/f.eph)}" x2="${X(f.pmax)}" y2="${Y(f.pmax/f.eph)}" style="stroke:${f.c};stroke-width:3;stroke-linecap:round" stroke-opacity=".55"/>`});
+  fitSet.forEach(d=>{const f=famOf(d),ip=d.g==="ip";s+=`<circle cx="${X(d.p)}" cy="${Y(d.h)}" r="5" style="fill:${f.c};fill-opacity:.85;stroke:${ip?"var(--pink)":"var(--bg)"};stroke-width:${ip?2.5:1}"><title>${esc(d.name)} · ${nf(d.h)} h · ${fmtP(d.p)} · ${nf(d.p/d.h)} €/h</title></circle>`});
+  ests.forEach(d=>{const f=famOf(d);s+=`<circle cx="${X(d.p)}" cy="${Y(d.he)}" r="5.5" style="fill:var(--bg);stroke:${f.c};stroke-width:2;stroke-dasharray:3 2"><title>${esc(d.name)} · ≈ ${nf(d.he)} h estimées</title></circle>`});
+  s+="</g>";
+  iso.forEach(e=>{const p1=Math.min(xd[1],e*yd[1]);const atTop=p1<xd[1];const x=X(p1),y=Y(p1/e);if(rlog||e>=3)s+=`<text x="${atTop?x+4:x-4}" y="${atTop?y+12:y-6}" text-anchor="${atTop?"start":"end"}">${e} €/h</text>`});
+  rsvg.innerHTML=s;
+}
+const rro=new ResizeObserver(()=>rdraw());rro.observe(rfig);
+
+// students tab
+const efig=$("efig"),esvg=$("esvg"),etip=$("etip");
+const EO=D.filter(d=>d.acc>0&&d.s!=null&&d.lx>=0);
+const SHORT={"Certification Pix":"Pix","Université Paris-Saclay – BrevetAI":"BrevetAI","Elements of AI":"Elements of AI","Université Côte d'Azur (EFELIA)":"Mineure EFELIA","Paris 1 Panthéon-Sorbonne":"Collège de l'IA","École Polytechnique – Cours IA":"Cours IA X 2A","MIAI Cluster":"Labels MIAI","IÉSEG":"Badge IÉSEG","Hi! PARIS – Data Bootcamp":"Data Bootcamp"};
+const shortOf=d=>{for(const k in SHORT)if(d.name.startsWith(k))return SHORT[k];return null};
+const gap=EO.filter(d=>d.lx<=3&&d.s>=4);
+$("eLead").innerHTML=`Sur ${EO.length} certificats ouverts aux élèves ou étudiants et notés, ${gap.length===1?"un seul atteste un niveau socle (Bac–L2) avec une évaluation indépendante : "+esc(gap[0].name)+", réservée à ses étudiants":gap.length+" seulement attestent un niveau socle (Bac–L2) avec une évaluation indépendante"}. Le niveau minimal est couvert par des attestations légères ou des examens d'éditeurs. C'est là qu'un label commun Hi! PARIS a de la place.`;
+$("eleg").innerHTML=GROUPS.map(g=>`<span><i style="background:${g.c}"></i>${esc(g.name)}</span>`).join("")+`<span><i style="background:color-mix(in srgb,var(--pink) 18%,transparent);border-radius:3px;outline:1.5px dashed var(--pink)"></i>Zone du label minimal</span>`;
+let eseed=11;const ernd=()=>(eseed=eseed*16807%2147483647)/2147483647;
+EO.forEach(d=>{d.ex=(ernd()-.5)*.6;d.ey=(ernd()-.5)*.5});
+let ehov=-1;
+function edraw(){
+  if(st.tab!=="eleves")return;const w=efig.clientWidth,h=efig.clientHeight;if(!w)return;const sm=w<560,m={l:sm?34:128,r:14,t:16,b:40};
+  const X=lx=>m.l+(lx+.5)/LEV.length*(w-m.l-m.r),Y=s=>h-m.b-(s-.5)/5*(h-m.t-m.b);
+  let s="";
+  LEV.forEach((l,i)=>{if(i%2)return;s+=`<rect x="${X(i-.5)}" y="${m.t}" width="${X(i+.5)-X(i-.5)}" height="${h-m.t-m.b}" style="fill:var(--panel)"/>`});
+  s+=`<rect x="${X(.5)}" y="${Y(5.5)}" width="${X(3.5)-X(.5)}" height="${Y(3.5)-Y(5.5)}" rx="8" style="fill:var(--pink);fill-opacity:.12;stroke:var(--pink);stroke-dasharray:6 4;stroke-width:1.5"/>`;
+  s+=`<text x="${X(2)}" y="${Y(5.5)+18}" text-anchor="middle" style="fill:var(--pink);font-weight:800">Label minimal visé</text>`;
+  [1,2,3,4,5].forEach(v=>{s+=`<line x1="${m.l}" x2="${w-m.r}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:var(--grid)" stroke-opacity=".6"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end">${sm?v:v+" · "+["Attestation","Éval. légère","Reconnu","Éval. indép.","Crédits"][v-1]}</text>`});
+  LEV.forEach((l,i)=>{s+=`<text x="${X(i)}" y="${h-m.b+20}" text-anchor="middle">${l}</text>`});
+  s+=`<text class="ttl" x="${w-m.r}" y="${h-4}" text-anchor="end">Niveau LMD estimé</text>`;
+  const pts=EO.map(d=>({d,x:X(d.lx+d.ex),y:Y(d.s+d.ey)}));
+  pts.forEach(({d,x,y})=>{const c=GROUPS.find(g=>g.k===d.g).c;s+=`<circle data-i="${d.i}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${d.i===ehov?8:6.5}" style="fill:${c};fill-opacity:.85;stroke:${d.i===ehov?"var(--ink)":"var(--bg)"};stroke-width:${d.i===ehov?2:1}"/>`});
+  if(!sm)pts.forEach(({d,x,y})=>{const t=shortOf(d);if(t)s+=`<text x="${x+10}" y="${y+4}" style="fill:var(--ink);font-weight:700;font-size:12px">${esc(t)}</text>`});
+  esvg.innerHTML=s;
+  const it=pts.find(p=>p.d.i===ehov);
+  if(it){const d=it.d;etip.innerHTML=`<b>${esc(d.name)}</b>${esc(d.lmd)} · ${d.s}/5 · ${esc(ACC[d.acc])}`;etip.style.opacity=1;etip.style.left=Math.min(w-etip.offsetWidth-8,Math.max(8,it.x+12))+"px";etip.style.top=Math.max(8,it.y-etip.offsetHeight-12)+"px"}else etip.style.opacity=0;
+}
+esvg.addEventListener("pointermove",e=>{const c=e.target.closest("circle[data-i]");const i=c?+c.dataset.i:-1;if(i!==ehov){ehov=i;edraw()}});
+esvg.addEventListener("pointerleave",()=>{ehov=-1;edraw()});
+esvg.addEventListener("click",e=>{const c=e.target.closest("circle[data-i]");if(c){st.sel=+c.dataset.i;location.hash="carte"}});
+new ResizeObserver(()=>edraw()).observe(efig);
+
+// tabs
+function route(){const t=["carte","liste","eleves","methode"].includes(location.hash.slice(1))?location.hash.slice(1):"carte";st.tab=t;
+  ["carte","liste","eleves","methode"].forEach(k=>{$("v-"+k).hidden=k!==t});document.querySelectorAll(".tabs a").forEach(a=>a.dataset.t===t?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+  if(t==="carte"){side();draw()}if(t==="methode")rdraw();if(t==="liste")table();if(t==="eleves")edraw()}
+addEventListener("hashchange",route);
+
+legend();side();refresh();route();
+}
+</script>
+</body>
+</html>
