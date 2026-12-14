@@ -208,77 +208,113 @@ td .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right
 @media(max-width:900px){.elv .cols3,.elv .two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.pal.stack thead{display:none}.pal.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.pal.stack td{display:block;border:0;padding:3px 12px;text-align:left}.pal.stack td::before{content:attr(data-l) " : ";color:var(--mute);font-weight:600}.pal.stack td:first-child::before{content:none}}
 </style>
+<style>
+.elv .keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.elv .keys div{background:var(--panel);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.45;border-top:3px solid var(--pink)}
+.elv h3.sec{margin:26px 0 0}
+.pos4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+.pos4 .pc{border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:14px;background:var(--bg);font-size:14px;line-height:1.45}
+.pos4 .pc h4{margin:0 0 6px;font-size:17px}
+.pos4 .pc p{margin:0 0 8px}
+.pos4 .pc .k{color:var(--mute);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.05em;display:block;margin-top:8px}
+.pfig{height:520px}
+.xfig{height:330px}
+.cov{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+.cov th{background:var(--panel2);text-align:left;padding:9px 12px;vertical-align:bottom}
+.cov td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:top;line-height:1.4}
+.cov td:first-child{font-weight:800;white-space:nowrap}
+.b{display:inline-block;width:11px;height:11px;border-radius:50%;margin:0 6px 0 2px;vertical-align:-1px;box-sizing:border-box}
+.b.c{background:var(--pink)}
+.b.d{background:var(--pink);border-radius:1px;transform:rotate(45deg);width:9px;height:9px}
+.b.e{border:2.5px solid var(--pink)}
+.b.n{border:1.5px solid var(--mute)}
+.cov td.gap{background:color-mix(in srgb,var(--pink) 7%,transparent)}
+.cov a{font-weight:700}
+.mx td:first-child{white-space:normal;width:16%}
+.arch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 14px}
+.arch div{border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.35;display:flex;flex-direction:column;gap:4px}
+.arch b{font-size:14px}
+.arch .m{background:var(--panel2);border:1px solid var(--line)}
+.arch .m.new{border:2px solid var(--pink)}
+.arch .s{grid-column:1/-1;background:var(--mast);color:#fff;text-align:center}
+.arch .s span{color:#dce8f2}
+@media(max-width:900px){.elv .keys,.pos4{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pfig{height:460px}}
+@media(max-width:600px){.elv .keys,.pos4,.arch{grid-template-columns:minmax(0,1fr)}.cov td:first-child{white-space:normal}}
+</style>
 <section class="wrap view meth elv" id="v-eleves" hidden>
-  <h2>Labelliser les élèves dès un niveau minimal, en M1 et M2</h2>
-  <p class="lead" id="eLead"></p>
-  <div class="box" style="margin-top:14px">
-    <h3>Certificats accessibles aux étudiants : niveau et modalité d'évaluation</h3>
-    <p class="mute" style="margin:0">Points pleins : formation initiale. Cercles vides : formation continue ouverte aux étudiants (payante, examens d'éditeurs). Zone rose : ce que viserait un label M1–M2 (preuve évaluée de façon indépendante). Cliquer un point ouvre sa fiche.</p>
+  <h2>Labelliser les élèves : quatre positionnements possibles</h2>
+  <p class="lead">Un label Hi! PARIS pourrait attester un niveau de base, une expertise, une compétence de management ou l'IA appliquée à une discipline. Cette page compare ces options à partir de l'offre publique des écoles et des dispositifs existants.</p>
+  <div class="keys">
+    <div><b>Socle</b> : seul Télécom SudParis certifie chaque élève ; l'X rend l'IA obligatoire en 2A sans attestation ; rien de public à HEC.</div>
+    <div><b>Expert</b> : déjà couvert par les filières, voies et masters IA ; un label y ajouterait peu.</div>
+    <div><b>Management</b> : HEC × X le couvre avec le Certificat Data for Management.</div>
+    <div><b>IA + discipline</b> : beaucoup enseigné (cours IA de l'X, voies ENSAE, option IA de l'ENSTA), jamais certifié. C'est l'espace le plus libre.</div>
+  </div>
+
+  <h3 class="sec">1. Les quatre positionnements</h3>
+  <div class="pos4" id="pos4"></div>
+
+  <div class="box" style="margin-top:18px">
+    <h3>2. Carte des positionnements et dispositifs existants</h3>
+    <p class="mute" style="margin:0">Placement qualitatif, d'après le contenu publié. Rose : écoles de Hi! PARIS (IP Paris et HEC) ; bleu : ailleurs en France. Point plein : certificat ou label ; losange : diplôme dédié ; cercle vide : enseigné sans attestation IA.</p>
+    <div class="efig pfig" id="pfig"><svg id="psvg" role="img" aria-label="Dispositifs IA placés selon la profondeur technique et l'ancrage disciplinaire"></svg></div>
+  </div>
+
+  <div class="box" style="margin-top:18px">
+    <h3>3. Ce que chaque école propose déjà</h3>
+    <p class="mute" style="margin:0">Offre publique en formation initiale, décembre 2026. <i class="b c"></i>certificat ou label · <i class="b d"></i>diplôme dédié · <i class="b e"></i>enseigné sans attestation IA · <i class="b n"></i>rien de public trouvé (cases teintées).</p>
+    <div class="scroll"><table class="cov" id="cov"></table></div>
+  </div>
+
+  <div class="box" style="margin-top:18px">
+    <h3>4. Les options critère par critère</h3>
+    <div class="scroll"><table class="cov mx" id="mx"></table></div>
+  </div>
+
+  <div class="two" style="margin-top:18px">
+    <div class="box">
+      <h3>5. Effort et portée</h3>
+      <p class="mute" style="margin:0">Ordres de grandeur qualitatifs. Taille du cercle : ce que le label apporte de neuf par rapport à l'existant.</p>
+      <div class="efig xfig" id="xfig"><svg id="xsvg" role="img" aria-label="Coût de mise en place et nombre d'élèves touchés pour chaque positionnement"></svg></div>
+    </div>
+    <div class="prop" style="margin-top:0">
+      <span class="flag">Proposition Hi! PARIS, à discuter</span>
+      <h3>Un socle commun et une mention au choix</h3>
+      <div class="arch">
+        <div class="m"><b>Mention Expert</b><span>reprend le niveau expert de Télécom SudParis et les voies IA</span></div>
+        <div class="m"><b>Mention Management</b><span>s'appuie sur Data for Management et AI Entrepreneurship</span></div>
+        <div class="m new"><b>Mention IA + discipline</b><span>nouvelle : IA appliquée à la finance, la santé, le climat, le droit…</span></div>
+        <div class="s"><b>Socle Hi! PARIS IA</b><span>tous les élèves de M1, construit avec le certificat de Télécom SudParis et le cours IA de l'X</span></div>
+      </div>
+      <ul>
+        <li><b>Plusieurs voies</b> : un cours déjà validé vaut socle ; sinon, épreuve commune sur Hi! PACE.</li>
+        <li><b>Charge minimale</b> : on reconnaît d'abord ce qui existe, on ne crée que pour HEC (socle) et pour la mention IA + discipline.</li>
+        <li><b>Délivrance</b> en Open Badge vérifiable, mentionné au supplément au diplôme.</li>
+      </ul>
+      <h3 style="margin-top:12px">À trancher</h3>
+      <ul>
+        <li>Construire avec Télécom SudParis, dont l'extension à IP Paris est annoncée, ou à côté ?</li>
+        <li>Qui délivre : Hi! PARIS ou chaque école sous une marque commune ?</li>
+        <li>Socle obligatoire ou volontaire ; seuil de réussite ?</li>
+        <li>Quelles disciplines ouvrir en premier pour la mention IA + discipline ?</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box" style="margin-top:18px">
+    <h3>6. Repères externes : certificats accessibles aux étudiants</h3>
+    <p class="mute" style="margin:0 0 6px" id="eLead"></p>
+    <p class="mute" style="margin:0">Points pleins : formation initiale. Cercles vides : formation continue ouverte aux étudiants. Zone rose : niveau M1–M2 avec une évaluation indépendante. Cliquer un point ouvre sa fiche.</p>
     <div class="efig" id="efig"><svg id="esvg" role="img" aria-label="Certificats accessibles aux étudiants selon leur niveau LMD et leur modalité d'évaluation"></svg><div class="tip" id="etip"></div></div>
     <div class="legend" id="eleg" style="border-top:0;padding-inline:0"></div>
-  </div>
-
-  <div class="cols3">
-    <div class="box">
-      <h3>Les cadres de référence</h3>
-      <ul>
-        <li><b>UNESCO (2024)</b> : 12 compétences en 4 dimensions, sur 3 niveaux de progression, <i>Comprendre, Appliquer, Créer</i>. En M1–M2, l'attendu se situe aux niveaux <i>Appliquer</i> et <i>Créer</i>. <a href="https://inee.org/fr/node/13027706" target="_blank" rel="noopener">Cadre ↗</a></li>
-        <li><b>AI Act, art. 4</b> : depuis l'Omnibus (en vigueur le 27 juillet 2026), employeurs et fournisseurs doivent prendre des mesures qui soutiennent la maîtrise de l'IA, sans exiger de niveau individuel ni de certification. Un label donne aux recruteurs une preuve que le diplôme seul ne donne pas. <a href="https://www.lewissilkin.com/insights/2026/07/27/the-digital-omnibus-on-ai-enters-into-force-today-102nedo" target="_blank" rel="noopener">Analyse ↗</a></li>
-      </ul>
-    </div>
-    <div class="box">
-      <h3>Ce que font les autres établissements</h3>
-      <ul>
-        <li><b>Télécom SudParis (IP Paris)</b>, le plus proche : depuis la rentrée 2026, un certificat IA pour tous les élèves ingénieurs FISE, en pilote. Il a deux niveaux : <i>certifié</i> (socle obligatoire validé avec une note minimale) et <i>expert</i> (voie d'approfondissement en IA). Il est délivré en fin de scolarité ; un déploiement à l'échelle d'IP Paris et de l'IMT est prévu. <a href="https://www.telecom-sudparis.eu/actualite/telecom-sudparis-lance-un-certificat-ia-inedit/" target="_blank" rel="noopener">Annonce ↗</a></li>
-        <li><b>MIAI Grenoble</b> : deux labels depuis 2022, <i>AI &amp; Application</i> et <i>AI Core</i>, attribués à des cursus de master et d'ingénieur (16 en AI Core, 17 en AI &amp; Application), ouverts à de nouvelles disciplines en 2026. <a href="https://miai-cluster.univ-grenoble-alpes.fr/education/ai-labels-/" target="_blank" rel="noopener">Labels ↗</a></li>
-        <li><b>HEC × X</b> : le Certificat Data for Management et l'AI Entrepreneurship Certificate certifient déjà des étudiants de master, mais sur un seul thème et sans palier.</li>
-        <li><b>En licence</b> : BrevetAI (Paris-Saclay, ECTS ou micro-certification), Open Badge de l'IÉSEG, Collège de l'IA de Paris 1. Utiles comme prérequis, en dessous du niveau visé. <a href="https://www.universite-paris-saclay.fr/en/news/brevetaifr-universite-paris-saclays-dataia-institute-launches-training-programme-help-users-better-understand-ai" target="_blank" rel="noopener">BrevetAI ↗</a></li>
-      </ul>
-    </div>
-    <div class="box">
-      <h3>Ce qui manque</h3>
-      <ul>
-        <li>Le certificat de <b>Télécom SudParis</b> labellise bien chaque élève, mais dans une seule école et pour un profil d'ingénieur. Son extension à IP Paris est annoncée, pas encore à HEC ni aux autres profils.</li>
-        <li>Le label MIAI dit ce que vaut un <b>cursus</b>, pas ce que sait chaque élève.</li>
-        <li>Les certificats d'école de master couvrent <b>un thème</b> (management, entrepreneuriat), sans niveau commun.</li>
-        <li>Les certificats M1–M2 bien évalués et ouverts aux étudiants sont des produits de <b>formation continue</b> : payants, centrés sur un éditeur ou sur la gouvernance.</li>
-        <li>Personne ne délivre encore un label <b>commun à plusieurs écoles et à toutes les disciplines</b>, obtenu dès un niveau minimal en M1, puis complété en M2.</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="prop">
-    <span class="flag">Proposition Hi! PARIS, à discuter</span>
-    <h3>Un label en trois paliers, du niveau minimal de M1 à l'expertise de M2</h3>
-    <p class="mute" style="margin:0">Paliers alignés sur les niveaux UNESCO, sur la distinction de MIAI entre IA appliquée et cœur IA, et compatibles avec les deux niveaux du certificat de Télécom SudParis, qui pourrait servir de base. Volumes et ECTS indicatifs, à caler avec les écoles.</p>
-    <div class="scroll" style="margin-top:10px"><table class="pal stack"><thead><tr><th>Palier</th><th>UNESCO</th><th>Niveau</th><th>Ce qui est prouvé</th><th>Évaluation</th><th>Volume indicatif</th><th>Équivalences possibles</th></tr></thead><tbody>
-      <tr class="min"><td>1 · Socle M1</td><td data-l="UNESCO">Comprendre → Appliquer</td><td data-l="Niveau">M1, toutes disciplines</td><td data-l="Prouvé">Principes du ML et des modèles génératifs, limites et risques, cadre légal, usage critique de l'IA dans sa discipline</td><td data-l="Évaluation">Épreuve surveillée commune (banque de questions et cas Hi! PACE)</td><td data-l="Volume">30–50 h, 3–5 ECTS</td><td data-l="Équivalences">Niveau certifié du certificat IA de Télécom SudParis, cours IA crédités des écoles (ex. cours IA obligatoire de l'X en 2A)</td></tr>
-      <tr><td>2 · IA appliquée</td><td data-l="UNESCO">Appliquer → Créer</td><td data-l="Niveau">M1–M2</td><td data-l="Prouvé">Concevoir et mener un projet d'IA sur un cas réel de sa discipline, en évaluer les résultats</td><td data-l="Évaluation">Projet encadré + soutenance devant jury</td><td data-l="Volume">10–15 ECTS</td><td data-l="Équivalences">Certificat Data for Management HEC × X, AI Entrepreneurship Certificate, Hi!ckathon (avec projet évalué) ; proche de MIAI AI &amp; Application</td></tr>
-      <tr><td>3 · Cœur IA</td><td data-l="UNESCO">Créer</td><td data-l="Niveau">M2</td><td data-l="Prouvé">Développer, entraîner et évaluer des modèles ; contribuer à la recherche</td><td data-l="Évaluation">Parcours IA validé + stage ou mémoire en IA</td><td data-l="Volume">Parcours de master</td><td data-l="Équivalences">Niveau expert de Télécom SudParis, masters IA d'IP Paris, Summer School Hi! PARIS ; proche de MIAI AI Core</td></tr>
-    </tbody></table></div>
-    <div class="two">
-      <div>
-        <h3>Comment ça marche</h3>
-        <ul>
-          <li><b>Le palier 1 est le niveau minimal</b> : tout élève de M1 des écoles d'IP Paris et d'HEC peut l'obtenir, quelle que soit sa discipline.</li>
-          <li><b>Un label, plusieurs voies</b> : un palier s'obtient par l'épreuve commune ou par équivalence d'un cours ou certificat de la liste reconnue.</li>
-          <li><b>Évaluation mutualisée sur Hi! PACE</b> : banque de questions et de cas partagée entre écoles, passée en surveillance pour atteindre 4/5 sur l'échelle de modalité d'évaluation.</li>
-          <li><b>Délivrance en Open Badge</b> (micro-certification vérifiable), mentionnée au supplément au diplôme.</li>
-        </ul>
-      </div>
-      <div>
-        <h3>À trancher</h3>
-        <ul>
-          <li>Qui délivre le label : Hi! PARIS ou chaque école, sous une marque commune ?</li>
-          <li>Palier 1 obligatoire pour tous les M1 ou volontaire ?</li>
-          <li>Seuil de réussite et surveillance de l'épreuve : présentiel ou en ligne ?</li>
-          <li>Label intégré au diplôme (ECTS) ou délivré à côté (badge seul) ?</li>
-          <li>Reconnaissance croisée avec les labels MIAI et les autres clusters IA.</li>
-        </ul>
-      </div>
-    </div>
+    <ul style="margin-top:10px">
+      <li><b>UNESCO (2024)</b> : 12 compétences en 4 dimensions, trois niveaux <i>Comprendre, Appliquer, Créer</i>. Le socle vise <i>Comprendre → Appliquer</i>, les mentions <i>Appliquer → Créer</i>. <a href="https://inee.org/fr/node/13027706" target="_blank" rel="noopener">Cadre ↗</a></li>
+      <li><b>AI Act, art. 4</b> : depuis l'Omnibus, des mesures de soutien à la maîtrise de l'IA, sans niveau individuel ni certification exigés. <a href="https://www.lewissilkin.com/insights/2026/07/27/the-digital-omnibus-on-ai-enters-into-force-today-102nedo" target="_blank" rel="noopener">Analyse ↗</a></li>
+      <li><b>MIAI Grenoble</b> : labels <i>AI &amp; Application</i> et <i>AI Core</i>, attribués à des cursus et non à des élèves. <a href="https://miai-cluster.univ-grenoble-alpes.fr/education/ai-labels-/" target="_blank" rel="noopener">Labels ↗</a></li>
+    </ul>
   </div>
 </section>
+
 
 <style>
 .tyl .tcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:14px}
@@ -579,6 +615,78 @@ esvg.addEventListener("pointerleave",()=>{ehov=-1;edraw()});
 esvg.addEventListener("click",e=>{const c=e.target.closest("circle[data-i]");if(c){st.sel=+c.dataset.i;location.hash="carte"}});
 new ResizeObserver(()=>edraw()).observe(efig);
 
+// positioning content
+const PC={socle:"var(--pink)",exp:"#8a63c9",mgt:"#e0a100",dom:"#16a394"};
+const POS=[
+ {k:"socle",n:"Niveau de base",d:"Tout élève sait comprendre, utiliser et critiquer l'IA.",who:"Tous les élèves de M1, toutes écoles",cmp:"Certificat IA de Télécom SudParis (niveau certifié), cours IA obligatoire de l'X en 2A, BrevetAI"},
+ {k:"exp",n:"Certificat expert",d:"L'élève sait concevoir, entraîner et évaluer des modèles.",who:"Élèves des voies et filières IA",cmp:"Niveau expert de Télécom SudParis, voies IA des écoles, masters IA, label MIAI AI Core"},
+ {k:"mgt",n:"Certificat management",d:"L'élève sait repérer des cas d'usage, piloter un projet d'IA et le gouverner.",who:"Élèves d'HEC et ingénieurs qui veulent piloter",cmp:"Certificat Data for Management (HEC × X), AI Entrepreneurship Certificate"},
+ {k:"dom",n:"Certificat IA + discipline",d:"L'élève sait appliquer l'IA à sa discipline : finance, santé, climat, droit, sciences.",who:"Élèves de toutes spécialités, après le socle",cmp:"Volet disciplinaire du cours IA de l'X, voies ENSAE, option IA de l'ENSTA, label MIAI AI & Application"}];
+$("pos4").innerHTML=POS.map(p=>`<div class="pc" style="--c:${PC[p.k]}"><h4>${p.n}</h4><p>${p.d}</p><span class="k">Pour qui</span>${p.who}<span class="k">Ce qui existe déjà</span>${p.cmp}</div>`).join("");
+
+// coverage by school
+const S={c:"Certificat ou label",d:"Diplôme dédié",e:"Enseigné sans attestation IA",n:"Rien de public trouvé"};
+const lk=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}&nbsp;↗</a>`;
+const COV=[
+ ["École polytechnique",[["e",`Cours IA obligatoire pour toute la 2A dès septembre 2026 ; Data Bootcamp Hi! PARIS (35 h) pour les admis directs en 3A. ${lk("https://www.polytechnique.edu/en/news/new-mandatory-course-ai-cycle-ingenieur-polytechnicien-program-students","Annonce")}`],["d",`MSc&T en IA, dont « Large Language Models, Graphs and Applications » (2026) et « AI and Quantitative Finance » avec l'ENSAE. ${lk("https://www.polytechnique.edu/en/press-room/press-releases/ecole-polytechnique-launches-new-msct-program-large-language-models-graphs-and-applications-starting","LLGA")}`],["c","Certificat Data for Management, avec HEC."],["e","Second volet du cours IA de 2A : l'IA dans chaque discipline, avec les dix départements (biologie, chimie, physique, économie, climat, mathématiques)."]]],
+ ["Télécom Paris",[["n","Pas de cours IA commun à tous identifié dans les documents publics récents."],["e",`Deux filières à choisir parmi 14 en 2A ; parcours IA pour les apprentis ; Mastère spécialisé IA (diplôme post-master). ${lk("https://www.onisep.fr/ressources/structures-enseignement/ile-de-france/essonne/telecom-paris-institut-polytechnique-de-paris-etablissement-experimental/diplome-d-ingenieur-de-telecom-paris-de-l-institut-mines-telecom-institut-polytechnique-de-paris","Onisep")}`],["n","—"],["n","—"]]],
+ ["ENSAE Paris",[["e",`Socle commun en statistique, économétrie et machine learning pour tous. ${lk("https://www.ensae.fr/en/education/ingenieur-ensae-program","Programme")}`],["e",`Voie de 3A « Data science, statistics & learning » (Hi!ckathon crédité 2 ECTS), PhD track Data Science & IA. ${lk("https://ensae.fr/en/education/ingenieur-ensae-program/third-year/data-science-statistics-and-learning","Voie")}`],["e",`Voie « Data Science and Business Decision », avec un cours « Artificial Intelligence for Business Decisions ». ${lk("https://www.ensae.fr/en/education/ingenieur-ensae-program/third-year/data-science-and-business-decision","Voie")}`],["e","Machine learning appliqué à l'économie, à la finance et à l'actuariat dans les voies de 3A."]]],
+ ["ENSTA",[["n","Pas de cours IA commun à tous identifié."],["e",`Parmi 18 spécialisations de 3A, « Optimisation et sciences des données ». ${lk("https://www.ensta.fr/en/node/683","Cursus")}`],["n","—"],["e",`Option IA (deep learning, vision, langage, projet IA) dans la formation spécialisée « Défense et sécurité ». ${lk("https://www.ensta.fr/en/node/569","Option")}`]]],
+ ["Télécom SudParis",[["c",`Certificat IA, niveau certifié : socle obligatoire validé avec une note minimale, pilote FISE dès 2026. ${lk("https://www.telecom-sudparis.eu/actualite/telecom-sudparis-lance-un-certificat-ia-inedit/","Annonce")}`],["c","Niveau expert du même certificat, via une voie d'approfondissement en IA (MSA, MAIA, IA ou Data Pack)."],["n","« Chef de projet IA » existe, mais en formation continue seulement."],["e","Projets ciblés du certificat : signal, images, détection d'objets, réseaux."]]],
+ ["HEC Paris",[["n",`Pas de cours IA obligatoire public pour la Grande École ; une réflexion sur l'IA dans les études est annoncée. ${lk("https://www.hec.edu/en/school/news/hec-paris-international-advisory-board-explores-ai-and-future-higher-education","Annonce")}`],["d",`MSc Data Science & AI for Business, double diplôme avec l'X. ${lk("https://www.hec.edu/fr/faculte-et-recherche/ai-managers","Chaire")}`],["c",`Certificat Data Science for Management, AI Entrepreneurship Certificate ; académies de M1 « Leaders &amp; IA » et mission de conseil en IA générative. ${lk("https://www.hec.edu/en/innovation-entrepreneurship-institute/news/generative-ai-business-consulting-mission-new-academy-hec-paris-students","Académie")}`],["n","—"]]],
+ ["Hi! PARIS (transverse)",[["c","AI Odyssey (MOOC, badge de réussite) ; Data Bootcamp (35 h, sans certificat)."],["e","Summer School AI &amp; Data ; Hi!ckathon."],["n","—"],["e","Hi!ckathon thématique (2026 : IA et démocratie)."]]]];
+$("cov").innerHTML=`<thead><tr><th>École</th>${POS.map(p=>`<th style="border-top:4px solid ${PC[p.k]}">${p.n}</th>`).join("")}</tr></thead><tbody>${COV.map(([s,c])=>`<tr><td>${s}</td>${c.map(([st,t])=>`<td class="${st==="n"?"gap":""}"><i class="b ${st}" title="${S[st]}"></i>${t}</td>`).join("")}</tr>`).join("")}</tbody>`;
+
+// matrix
+const MX=[
+ ["Ce qui est prouvé",["Comprendre, utiliser et critiquer l'IA (UNESCO : Comprendre → Appliquer)","Concevoir, entraîner, évaluer des modèles (Créer)","Repérer des cas d'usage, piloter, gouverner un projet d'IA","Appliquer l'IA à un problème de sa discipline (Appliquer → Créer)"]],
+ ["Prérequis",["Aucun","Mathématiques, programmation, socle","Socle","Socle et formation disciplinaire"]],
+ ["Mode d'obtention",["Cours IA déjà validé, sinon épreuve commune","Crédits IA du parcours + projet ou stage IA","Certificat existant ou cours + projet devant jury","Projet IA dans sa discipline, évalué par la discipline"]],
+ ["Charge en plus du cursus",["0 à 20 h","≈ 0 h (déjà dans le parcours)","50 à 130 h (Data for Management : 130 h)","0 à 30 h si des projets existants sont reconnus"]],
+ ["Élèves touchés",["Toute la promotion de M1","Minorité (voies IA)","Sélectif : dizaines à centaines","Large, discipline par discipline"]],
+ ["Signal pour un employeur",["Faible seul, utile s'il est commun et vérifiable","Faible : le diplôme le dit déjà","Bon, porté par les marques HEC et X","Fort et différenciant (« IA + finance »)"]],
+ ["Risque de doublon",["Fort avec Télécom SudParis → construire avec","Fort avec les diplômes et le niveau expert TSP","Fort avec Data for Management → l'intégrer","Faible : personne ne le certifie aujourd'hui"]],
+ ["Coût de mise en place",["Faible, sauf création d'un socle à HEC","Faible (reconnaissance)","Moyen","Moyen : un référentiel par discipline"]]];
+$("mx").innerHTML=`<thead><tr><th>Critère</th>${POS.map(p=>`<th style="border-top:4px solid ${PC[p.k]}">${p.n}</th>`).join("")}</tr></thead><tbody>${MX.map(([c,v])=>`<tr><td>${c}</td>${v.map(t=>`<td>${t}</td>`).join("")}</tr>`).join("")}</tbody>`;
+
+// positioning map
+const PTS=[
+ ["TSP · niveau certifié",.56,.14,"c",1],["TSP · niveau expert",.86,.2,"c",1],["Cours IA X 2A",.5,.5,"e",1],["Socle ML ENSAE",.64,.36,"e",1],["Voie data science ENSAE",.88,.36,"e",1],["Voie business decision ENSAE",.56,.8,"e",1],["Filières IA Télécom Paris",.8,.07,"e",1],["Spécialisation données ENSTA",.73,.27,"e",1],["Option IA défense ENSTA",.8,.66,"e",1],["Data for Management",.35,.72,"c",1],["AI Entrepreneurship",.2,.88,"c",1],["Académies IA HEC",.14,.66,"e",1],["MSc DS & AI for Business",.76,.86,"d",1],["MSc&T IA de l'X",.94,.1,"d",1],["AI Odyssey",.08,.2,"c",1],["Data Bootcamp",.36,.1,"e",1],["Hi!ckathon",.63,.6,"e",1],
+ ["Labels MIAI AI Core",.93,.28,"c",0],["MIAI AI & Application",.66,.93,"c",0],["BrevetAI",.14,.06,"c",0],["Collège de l'IA (Paris 1)",.32,.94,"c",0]];
+const pfig=$("pfig"),psvg=$("psvg");
+function pdraw(){
+  if(st.tab!=="eleves")return;const w=pfig.clientWidth,h=pfig.clientHeight;if(!w)return;const sm=w<600,m={l:sm?26:40,r:14,t:14,b:sm?44:52};
+  const X=v=>m.l+v*(w-m.l-m.r),Y=v=>h-m.b-v*(h-m.t-m.b);let s="";
+  const Z=[["socle",0,.5,0,.44,"Niveau de base"],["exp",.6,1,0,.46,"Expert"],["mgt",0,.5,.54,1,"Management"],["dom",.5,1,.54,1,"IA + discipline"]];
+  Z.forEach(([k,x0,x1,y0,y1,n])=>{s+=`<rect x="${X(x0)+3}" y="${Y(y1)+3}" width="${X(x1)-X(x0)-6}" height="${Y(y0)-Y(y1)-6}" rx="12" style="fill:${PC[k]};fill-opacity:.09;stroke:${PC[k]};stroke-opacity:.5;stroke-dasharray:5 4"/><text x="${k==="exp"||k==="dom"?X(x1)-12:X(x0)+12}" y="${y1===1?Y(y1)+22:Y(y0)-12}" text-anchor="${k==="exp"||k==="dom"?"end":"start"}" style="fill:${PC[k]};font-weight:800;font-size:${sm?12:14}px;text-transform:uppercase;letter-spacing:.06em">${n}</text>`});
+  s+=`<line x1="${m.l}" y1="${h-m.b}" x2="${w-m.r}" y2="${h-m.b}" style="stroke:var(--grid)"/><line x1="${m.l}" y1="${m.t}" x2="${m.l}" y2="${h-m.b}" style="stroke:var(--grid)"/>`;
+  ["Utiliser","Comprendre","Appliquer","Concevoir"].forEach((t,i)=>{s+=`<text x="${X(.125+i*.25)}" y="${h-m.b+18}" text-anchor="middle">${t}</text>`});
+  s+=`<text class="ttl" x="${w-m.r}" y="${h-4}" text-anchor="end">Profondeur technique →</text><text class="ttl" transform="translate(${m.l-12},${m.t}) rotate(-90)" text-anchor="end">Ancrage dans un métier ou une discipline →</text>`;
+  const pts=PTS.map(([n,x,y,t,hp])=>({n,t,hp,x:X(x),y:Y(y)}));
+  pts.forEach(p=>{const c=p.hp?"var(--pink)":"var(--fr)";
+    s+=p.t==="d"?`<rect x="${p.x-6}" y="${p.y-6}" width="12" height="12" transform="rotate(45 ${p.x} ${p.y})" style="fill:${c}"><title>${esc(p.n)}</title></rect>`
+      :p.t==="e"?`<circle cx="${p.x}" cy="${p.y}" r="6.5" style="fill:var(--bg);stroke:${c};stroke-width:2.5"><title>${esc(p.n)}</title></circle>`
+      :`<circle cx="${p.x}" cy="${p.y}" r="7" style="fill:${c};stroke:var(--bg);stroke-width:1"><title>${esc(p.n)}</title></circle>`});
+  if(!sm){const placed=[],hit=(x,y,wd)=>x<m.l||x+wd>w-m.r||placed.some(o=>x<o.x+o.w+4&&o.x<x+wd+4&&Math.abs(o.y-y)<14)||pts.some(q=>q.x>x-6&&q.x<x+wd+6&&Math.abs(q.y-(y-4))<9);
+    pts.slice().sort((a,b)=>a.x-b.x).forEach(p=>{const wd=p.n.length*6.4;let L=null;for(const dy of [4,-10,18,-24,32]){for(const x of [p.x+11,p.x-wd-11]){if(!hit(x,p.y+dy,wd)){L={x,y:p.y+dy};break}}if(L)break}if(!L)L={x:p.x+11,y:p.y+4};placed.push({x:L.x,y:L.y,w:wd});s+=`<text x="${L.x}" y="${L.y}" style="fill:var(--ink);font-weight:${p.hp?700:500};font-size:12px;paint-order:stroke;stroke:var(--bg);stroke-width:3px">${esc(p.n)}</text>`})}
+  psvg.innerHTML=s;
+}
+new ResizeObserver(()=>pdraw()).observe(pfig);
+
+// effort / reach
+const xfig=$("xfig"),xsvg=$("xsvg");
+const XP=[["socle","Niveau de base",.3,.9,.55],["exp","Expert",.15,.15,.2],["mgt","Management",.55,.32,.45],["dom","IA + discipline",.7,.66,1]];
+function xdraw(){
+  if(st.tab!=="eleves")return;const w=xfig.clientWidth,h=xfig.clientHeight;if(!w)return;const m={l:30,r:12,t:12,b:40};
+  const X=v=>m.l+v*(w-m.l-m.r),Y=v=>h-m.b-v*(h-m.t-m.b);let s="";
+  s+=`<line x1="${X(.5)}" y1="${m.t}" x2="${X(.5)}" y2="${h-m.b}" style="stroke:var(--grid)" stroke-dasharray="4 4"/><line x1="${m.l}" y1="${Y(.5)}" x2="${w-m.r}" y2="${Y(.5)}" style="stroke:var(--grid)" stroke-dasharray="4 4"/>`;
+  s+=`<line x1="${m.l}" y1="${h-m.b}" x2="${w-m.r}" y2="${h-m.b}" style="stroke:var(--grid)"/><line x1="${m.l}" y1="${m.t}" x2="${m.l}" y2="${h-m.b}" style="stroke:var(--grid)"/>`;
+  s+=`<text x="${m.l}" y="${h-m.b+18}">faible</text><text x="${w-m.r}" y="${h-m.b+18}" text-anchor="end">élevé</text><text class="ttl" x="${X(.5)}" y="${h-4}" text-anchor="middle">Coût de mise en place</text><text class="ttl" transform="translate(${m.l-12},${m.t}) rotate(-90)" text-anchor="end">Élèves touchés →</text>`;
+  XP.forEach(([k,n,x,y,r])=>{const R=14+r*22;s+=`<circle cx="${X(x)}" cy="${Y(y)}" r="${R}" style="fill:${PC[k]};fill-opacity:.25;stroke:${PC[k]};stroke-width:2"/><text x="${X(x)}" y="${Y(y)+4}" text-anchor="middle" style="fill:var(--ink);font-weight:800;font-size:13px;paint-order:stroke;stroke:var(--bg);stroke-width:3px">${n}</text>`});
+  xsvg.innerHTML=s;
+}
+new ResizeObserver(()=>xdraw()).observe(xfig);
+
 // typologies
 const CL=[
  {n:"Dispositifs de formation initiale",c:"var(--pink)",d:"Programmes pour élèves et étudiants, souvent gratuits ou inclus dans la scolarité : attestation, badge ou label. Niveau très variable, évaluation rarement au-dessus de 3/5."},
@@ -636,7 +744,7 @@ $("ftbody").onclick=e=>{const b=e.target.closest("button[data-i]");if(b){st.sel=
 // tabs
 function route(){const t=["carte","liste","eleves","typo","methode"].includes(location.hash.slice(1))?location.hash.slice(1):"carte";st.tab=t;
   ["carte","liste","eleves","typo","methode"].forEach(k=>{$("v-"+k).hidden=k!==t});document.querySelectorAll(".tabs a").forEach(a=>a.dataset.t===t?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
-  if(t==="carte"){side();draw()}if(t==="methode")rdraw();if(t==="liste")table();if(t==="eleves")edraw();if(t==="typo")tdraw()}
+  if(t==="carte"){side();draw()}if(t==="methode")rdraw();if(t==="liste")table();if(t==="eleves"){edraw();pdraw();xdraw()}if(t==="typo")tdraw()}
 addEventListener("hashchange",route);
 
 legend();side();refresh();route();
