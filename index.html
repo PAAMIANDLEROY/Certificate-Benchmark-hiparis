@@ -210,9 +210,14 @@ td .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right
 .elv a{color:var(--brand);font-weight:700}
 :root[data-theme=dark] .elv a{color:var(--fr)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .elv a{color:var(--fr)}}
-.efig{position:relative;height:400px;background:var(--bg);border-radius:10px;margin-top:10px}
+.efig{position:relative;height:500px;background:var(--bg);border-radius:10px;margin-top:10px}
 .efig>svg{position:absolute;inset:0;width:100%;height:100%}
-.efig circle{cursor:pointer}
+.efig circle{cursor:pointer}.efig polygon{cursor:help}
+.plist{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:6px}
+.plist .pp{border:1px solid var(--line);border-left:5px solid var(--c);border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.4;background:var(--bg)}
+.plist .pp b{display:block;font-size:15px;margin-bottom:3px}.plist .pp span{display:block;color:var(--mute)}
+@media(max-width:900px){.plist{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:560px){.plist{grid-template-columns:minmax(0,1fr)}}
 .prop{border:2px solid var(--pink);border-radius:14px;padding:18px;margin-top:22px;background:var(--panel)}
 .flag{display:inline-block;background:var(--pink);color:#fff;font-weight:800;font-size:13px;padding:3px 10px;border-radius:999px;margin-bottom:8px}
 .pal{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
@@ -271,9 +276,11 @@ td .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right
   <div class="pos4" id="pos4"></div>
 
   <div class="box" style="margin-top:18px">
-    <h3>2. Carte des positionnements et dispositifs existants</h3>
-    <p class="mute" style="margin:0">Placement qualitatif, d'après le contenu publié. Rose : écoles de Hi! PARIS (IP Paris et HEC) ; bleu : ailleurs en France. Point plein : certificat ou label ; losange : diplôme dédié ; cercle vide : enseigné sans attestation IA. <b>Étoiles : labels visés par la proposition Hi! PARIS</b>, un socle commun relié à trois mentions.</p>
-    <div class="efig pfig" id="pfig"><svg id="psvg" role="img" aria-label="Dispositifs IA placés selon la profondeur technique et l'ancrage disciplinaire"></svg></div>
+    <h3>2. Carte : certificats accessibles aux étudiants et certificats proposés</h3>
+    <p class="mute" style="margin:0">Niveau LMD et modalité d'évaluation. Points pleins : formation initiale ; cercles vides : formation continue ouverte aux étudiants. <b>Étoiles : les quatre certificats proposés par Hi! PARIS</b>, un socle commun et trois mentions qui s'y ajoutent. Survoler une étoile pour le détail ; cliquer un point ouvre sa fiche.</p>
+    <div class="efig" id="efig"><svg id="esvg" role="img" aria-label="Certificats accessibles aux étudiants selon leur niveau LMD et leur modalité d'évaluation, avec les certificats proposés"></svg><div class="tip" id="etip"></div></div>
+    <div class="legend" id="eleg" style="border-top:0;padding-inline:0"></div>
+    <div class="plist" id="plist"></div>
   </div>
 
   <div class="box" style="margin-top:18px">
@@ -318,11 +325,8 @@ td .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right
   </div>
 
   <div class="box" style="margin-top:18px">
-    <h3>6. Repères externes : certificats accessibles aux étudiants</h3>
+    <h3>6. Repères externes</h3>
     <p class="mute" style="margin:0 0 6px" id="eLead"></p>
-    <p class="mute" style="margin:0">Points pleins : formation initiale. Cercles vides : formation continue ouverte aux étudiants. Zone rose : niveau M1–M2 avec une évaluation indépendante. Cliquer un point ouvre sa fiche.</p>
-    <div class="efig" id="efig"><svg id="esvg" role="img" aria-label="Certificats accessibles aux étudiants selon leur niveau LMD et leur modalité d'évaluation"></svg><div class="tip" id="etip"></div></div>
-    <div class="legend" id="eleg" style="border-top:0;padding-inline:0"></div>
     <ul style="margin-top:10px">
       <li><b>UNESCO (2024)</b> : 12 compétences en 4 dimensions, trois niveaux <i>Comprendre, Appliquer, Créer</i>. Le socle vise <i>Comprendre → Appliquer</i>, les mentions <i>Appliquer → Créer</i>. <a href="https://inee.org/fr/node/13027706" target="_blank" rel="noopener">Cadre ↗</a></li>
       <li><b>AI Act, art. 4</b> : depuis l'Omnibus, des mesures de soutien à la maîtrise de l'IA, sans niveau individuel ni certification exigés. <a href="https://www.lewissilkin.com/insights/2026/07/27/the-digital-omnibus-on-ai-enters-into-force-today-102nedo" target="_blank" rel="noopener">Analyse ↗</a></li>
@@ -613,17 +617,23 @@ const EO=D.filter(d=>d.acc>0&&d.s!=null&&d.lx>=0);
 const inZone=d=>d.lx>=5&&d.lx<=6&&d.s>=4;
 {const fi=EO.filter(d=>d.acc>=2),fz=fi.filter(inZone),cz=EO.filter(d=>d.acc===1&&inZone(d));
 $("eLead").innerHTML=`En formation initiale, ${fi.length} certificats ou labels sont notés. Au niveau M1–M2, ${fz.length===1?"un seul atteint 4/5 en modalité d'évaluation : "+esc(fz[0].name):fz.length+" seulement atteignent 4/5 en modalité d'évaluation : "+fz.map(d=>esc(d.name.split(" – ")[0])).join(" et ")}. ${cz.length} autres certificats sont dans la zone, mais relèvent de la formation continue : payants, examens d'éditeurs ou de gouvernance. Seul le certificat de Télécom SudParis labellise chaque élève ; un label commun aux écoles de Hi! PARIS, toutes disciplines confondues, peut partir de son modèle.`}
-$("eleg").innerHTML=GROUPS.map(g=>`<span><i style="background:${g.c}"></i>${esc(g.name)}</span>`).join("")+`<span><i style="background:transparent;border:2px solid var(--mute)"></i>Formation continue ouverte aux étudiants</span><span><i style="background:color-mix(in srgb,var(--pink) 18%,transparent);border-radius:3px;outline:1.5px dashed var(--pink)"></i>Zone du label M1–M2</span>`;
+$("eleg").innerHTML=GROUPS.map(g=>`<span><i style="background:${g.c}"></i>${esc(g.name)}</span>`).join("")+`<span><i style="background:transparent;border:2px solid var(--mute)"></i>Formation continue ouverte aux étudiants</span><span><b style="color:var(--ink);font-size:16px;line-height:1">★</b>Certificat proposé par Hi! PARIS</span>`;
 let eseed=11;const ernd=()=>(eseed=eseed*16807%2147483647)/2147483647;
 EO.forEach(d=>{d.ex=(ernd()-.5)*.6;d.ey=(ernd()-.5)*.5});
 let ehov=-1;
+const PROP=[
+ {k:"socle",n:"Socle Hi! PARIS",sh:"Socle",lx:5,s:4,side:"l",lev:"M1, tous les élèves, toutes disciplines",ev:"Épreuve commune surveillée sur Hi! PACE, ou cours IA déjà validé dans l'école",vol:"30–50 h, 3–5 ECTS",base:"Niveau certifié de Télécom SudParis, cours IA de l'X"},
+ {k:"mgt",n:"Mention Management",sh:"Management",lx:5.5,s:4,side:"b",lev:"M1–M2, profils business et ingénieurs",ev:"Projet d'équipe sur un cas d'entreprise, soutenance devant jury",vol:"Socle + 6–10 ECTS",base:"Certificat Data for Management HEC × X, AI Entrepreneurship"},
+ {k:"dom",n:"Mention IA + discipline",sh:"IA + discipline",lx:6,s:4.5,side:"r",lev:"M2, toutes disciplines (finance, santé, climat, droit…)",ev:"Projet appliqué crédité dans sa discipline, soutenance devant jury",vol:"Socle + 10–15 ECTS",base:"Nouvelle ; proche de la mineure DATA de PSL et de MIAI AI & Application"},
+ {k:"exp",n:"Mention Expert",sh:"Expert",lx:6,s:5,side:"r",lev:"M2, parcours IA",ev:"Parcours IA crédité + stage ou mémoire en IA",vol:"Parcours de master",base:"Niveau expert de Télécom SudParis, voies et masters IA d'IP Paris"}];
+let phov=null;
+const star=(cx,cy,R,r)=>Array.from({length:10},(_,i)=>{const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r:R;return (cx+rr*Math.cos(a)).toFixed(1)+","+(cy+rr*Math.sin(a)).toFixed(1)}).join(" ");
+$("plist").innerHTML=PROP.map(q=>`<div class="pp" style="--c:${ORIC[q.k].c}"><b>★ ${esc(q.n)}</b>${esc(q.lev)}<span>Évaluation : ${esc(q.ev)}</span><span>Volume : ${esc(q.vol)}</span><span>S'appuie sur : ${esc(q.base)}</span></div>`).join("");
 function edraw(){
   if(st.tab!=="eleves")return;const w=efig.clientWidth,h=efig.clientHeight;if(!w)return;const sm=w<560,m={l:sm?34:128,r:sm?14:150,t:16,b:40};
   const X=lx=>m.l+(lx+.5)/LEV.length*(w-m.l-m.r),Y=s=>h-m.b-(s-.5)/5*(h-m.t-m.b);
   let s="";
   LEV.forEach((l,i)=>{if(i%2)return;s+=`<rect x="${X(i-.5)}" y="${m.t}" width="${X(i+.5)-X(i-.5)}" height="${h-m.t-m.b}" style="fill:var(--panel)"/>`});
-  s+=`<rect x="${X(4.5)}" y="${Y(5.5)}" width="${X(6.5)-X(4.5)}" height="${Y(3.5)-Y(5.5)}" rx="8" style="fill:var(--pink);fill-opacity:.12;stroke:var(--pink);stroke-dasharray:6 4;stroke-width:1.5"/>`;
-  s+=`<text x="${X(5.5)}" y="${Y(5.5)+18}" text-anchor="middle" style="fill:var(--pink);font-weight:800">Label M1–M2 visé</text>`;
   [1,2,3,4,5].forEach(v=>{s+=`<line x1="${m.l}" x2="${w-m.r}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:var(--grid)" stroke-opacity=".6"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end">${sm?v:v+" · "+["Attestation","Éval. légère","Reconnu","Éval. indép.","Crédits"][v-1]}</text>`});
   LEV.forEach((l,i)=>{s+=`<text x="${X(i)}" y="${h-m.b+20}" text-anchor="middle">${l}</text>`});
   s+=`<text class="ttl" x="${w-m.r}" y="${h-4}" text-anchor="end">Niveau LMD estimé</text>`;
@@ -633,15 +643,22 @@ function edraw(){
     s+=fi?`<circle data-i="${d.i}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${hv?8:6.5}" style="fill:${c};fill-opacity:.9;stroke:${hv?"var(--ink)":"var(--bg)"};stroke-width:${hv?2:1}"/>`
          :`<circle data-i="${d.i}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${hv?7:5}" style="fill:var(--bg);fill-opacity:.01;stroke:${c};stroke-width:${hv?2.5:1.6};stroke-opacity:.8"/>`});
   if(!sm){const lab=pts.filter(p=>p.d.acc>=2&&shortOf(p.d)).map(p=>({t:shortOf(p.d),x:p.x+10,y:p.y+4})).sort((a,b)=>a.y-b.y);
-    const placed=[],hit=(x,y,wd)=>placed.some(o=>x<o.x+o.w+4&&o.x<x+wd+4&&Math.abs(o.y-y)<14)||pts.some(p=>p.x>x-4&&p.x<x+wd&&Math.abs(p.y-(y-4))<7&&p.d.acc>=2);
-    lab.sort((a,b)=>a.x-b.x).forEach(l=>{const wd=l.t.length*6.6,y0=l.y;const x0=l.x;let ok=false;for(const dy of [0,-14,14,-28,28]){for(const x of [x0,x0-wd-20]){if(!hit(x,y0+dy,wd)){l.x=x;l.y=y0+dy;ok=true;break}}if(ok)break}placed.push({x:l.x,y:l.y,w:wd})});
-    lab.forEach(l=>{s+=`<text x="${l.x}" y="${l.y}" style="fill:var(--ink);font-weight:700;font-size:12px;paint-order:stroke;stroke:var(--bg);stroke-width:3px">${esc(l.t)}</text>`})}
+    const SP=PROP.map(q=>({x:X(q.lx),y:Y(q.s)})),placed=PROP.map((q,i)=>{const x=SP[i].x,y=SP[i].y,wd=q.n.length*8;return q.side==="l"?{x:x-19-wd,y:y+5,w:wd}:q.side==="b"?{x:x-wd/2,y:y+29,w:wd}:{x:x+19,y:y+5,w:wd}}),hit=(x,y,wd)=>placed.some(o=>x<o.x+o.w+4&&o.x<x+wd+4&&Math.abs(o.y-y)<14)||pts.some(p=>p.x>x-4&&p.x<x+wd&&Math.abs(p.y-(y-4))<7&&p.d.acc>=2)||SP.some(o=>o.x>x-20&&o.x<x+wd+20&&Math.abs(o.y-(y-4))<22);
+    lab.sort((a,b)=>a.x-b.x).forEach(l=>{const wd=l.t.length*6.6,y0=l.y;const x0=l.x;let ok=false;for(const dy of [0,-14,14,-28,28]){for(const x of [x0,x0-wd-20]){if(!hit(x,y0+dy,wd)){l.x=x;l.y=y0+dy;ok=true;break}}if(ok)break}l.skip=!ok;if(ok)placed.push({x:l.x,y:l.y,w:wd})});
+    lab.filter(l=>!l.skip).forEach(l=>{s+=`<text x="${l.x}" y="${l.y}" style="fill:var(--ink);font-weight:700;font-size:12px;paint-order:stroke;stroke:var(--bg);stroke-width:3px">${esc(l.t)}</text>`})}
+  const PP=PROP.map(q=>({q,x:X(q.lx),y:Y(q.s)}));
+  PP.slice(1).forEach(o=>{s+=`<line x1="${PP[0].x}" y1="${PP[0].y}" x2="${o.x}" y2="${o.y}" style="stroke:var(--ink);stroke-width:1.5;stroke-dasharray:3 4;opacity:.45"/>`});
+  PP.forEach(({q,x,y})=>{const hv=q.k===phov,R=hv?16:13;s+=`<polygon data-p="${q.k}" points="${star(x,y,R,R*.45)}" style="fill:${ORIC[q.k].c};stroke:var(--ink);stroke-width:${hv?2.5:1.6}"/>`;
+    const lx=q.side==="l"?x-R-6:q.side==="b"?x:x+R+6,ly=q.side==="b"?y+R+16:y+5,an=q.side==="l"?"end":q.side==="b"?"middle":"start";
+    s+=`<text x="${lx}" y="${ly}" text-anchor="${an}" style="fill:${ORIC[q.k].c};font-weight:800;font-size:${sm?12:14}px;paint-order:stroke;stroke:var(--bg);stroke-width:4px">${esc(sm?q.sh:q.n)}</text>`});
   esvg.innerHTML=s;
+  const pq=PP.find(o=>o.q.k===phov);
+  if(pq){const q=pq.q;etip.innerHTML=`<b>${esc(q.n)} (proposition)</b>${esc(q.lev)} · évaluation ${q.s}/5<br>${esc(q.ev)}<br>${esc(q.vol)}`;etip.style.opacity=1;etip.style.left=Math.min(w-etip.offsetWidth-8,Math.max(8,pq.x+16))+"px";etip.style.top=Math.max(8,pq.y-etip.offsetHeight-14)+"px";return}
   const it=pts.find(p=>p.d.i===ehov);
   if(it){const d=it.d;etip.innerHTML=`<b>${esc(d.name)}</b>${esc(d.lmd)} · ${d.s}/5 · ${esc(ACC[d.acc])}`;etip.style.opacity=1;etip.style.left=Math.min(w-etip.offsetWidth-8,Math.max(8,it.x+12))+"px";etip.style.top=Math.max(8,it.y-etip.offsetHeight-12)+"px"}else etip.style.opacity=0;
 }
-esvg.addEventListener("pointermove",e=>{const c=e.target.closest("circle[data-i]");const i=c?+c.dataset.i:-1;if(i!==ehov){ehov=i;edraw()}});
-esvg.addEventListener("pointerleave",()=>{ehov=-1;edraw()});
+esvg.addEventListener("pointermove",e=>{const c=e.target.closest("circle[data-i]"),g=e.target.closest("polygon[data-p]");const i=c?+c.dataset.i:-1,k=g?g.dataset.p:null;if(i!==ehov||k!==phov){ehov=i;phov=k;edraw()}});
+esvg.addEventListener("pointerleave",()=>{ehov=-1;phov=null;edraw()});
 esvg.addEventListener("click",e=>{const c=e.target.closest("circle[data-i]");if(c){st.sel=+c.dataset.i;location.hash="carte"}});
 new ResizeObserver(()=>edraw()).observe(efig);
 
@@ -679,35 +696,6 @@ const MX=[
  ["Coût de mise en place",["Faible, sauf création d'un socle à HEC","Faible (reconnaissance)","Moyen","Moyen : un référentiel par discipline"]]];
 $("mx").innerHTML=`<thead><tr><th>Critère</th>${POS.map(p=>`<th style="border-top:4px solid ${PC[p.k]}">${p.n}</th>`).join("")}</tr></thead><tbody>${MX.map(([c,v])=>`<tr><td>${c}</td>${v.map(t=>`<td>${t}</td>`).join("")}</tr>`).join("")}</tbody>`;
 
-// positioning map
-const PTS=[
- ["TSP · niveau certifié",.56,.14,"c",1],["TSP · niveau expert",.86,.2,"c",1],["Cours IA X 2A",.5,.5,"e",1],["Socle ML ENSAE",.64,.36,"e",1],["Voie data science ENSAE",.88,.36,"e",1],["Voie business decision ENSAE",.56,.8,"e",1],["Filières IA Télécom Paris",.8,.07,"e",1],["Spécialisation données ENSTA",.73,.27,"e",1],["Option IA défense ENSTA",.8,.66,"e",1],["Data for Management",.35,.72,"c",1],["AI Entrepreneurship",.2,.88,"c",1],["Académies IA HEC",.14,.66,"e",1],["MSc DS & AI for Business",.76,.86,"d",1],["MSc&T IA de l'X",.94,.1,"d",1],["AI Odyssey",.08,.2,"c",1],["Data Bootcamp",.36,.1,"e",1],["Hi!ckathon",.63,.6,"e",1],
- ["Labels MIAI AI Core",.93,.28,"c",0],["MIAI AI & Application",.66,.93,"c",0],["BrevetAI",.14,.06,"c",0],["Collège de l'IA (Paris 1)",.32,.94,"c",0],["Mineure DATA (PSL)",.74,.62,"c",0],["Certificat IA Sorbonne",.28,.26,"c",0],["Certification IA Excelia",.26,.58,"c",0],["Labels 3IA et ANITI",.9,.42,"c",0]];
-const pfig=$("pfig"),psvg=$("psvg");
-function pdraw(){
-  if(st.tab!=="eleves")return;const w=pfig.clientWidth,h=pfig.clientHeight;if(!w)return;const sm=w<600,m={l:sm?26:40,r:14,t:14,b:sm?44:52};
-  const X=v=>m.l+v*(w-m.l-m.r),Y=v=>h-m.b-v*(h-m.t-m.b);let s="";
-  const Z=[["socle",0,.5,0,.44,"Niveau de base"],["exp",.6,1,0,.46,"Expert"],["mgt",0,.5,.54,1,"Management"],["dom",.5,1,.54,1,"IA + discipline"]];
-  Z.forEach(([k,x0,x1,y0,y1,n])=>{s+=`<rect x="${X(x0)+3}" y="${Y(y1)+3}" width="${X(x1)-X(x0)-6}" height="${Y(y0)-Y(y1)-6}" rx="12" style="fill:${PC[k]};fill-opacity:.09;stroke:${PC[k]};stroke-opacity:.5;stroke-dasharray:5 4"/><text x="${k==="exp"||k==="dom"?X(x1)-12:X(x0)+12}" y="${y1===1?Y(y1)+22:Y(y0)-12}" text-anchor="${k==="exp"||k==="dom"?"end":"start"}" style="fill:${PC[k]};font-weight:800;font-size:${sm?12:14}px;text-transform:uppercase;letter-spacing:.06em">${n}</text>`});
-  s+=`<line x1="${m.l}" y1="${h-m.b}" x2="${w-m.r}" y2="${h-m.b}" style="stroke:var(--grid)"/><line x1="${m.l}" y1="${m.t}" x2="${m.l}" y2="${h-m.b}" style="stroke:var(--grid)"/>`;
-  ["Utiliser","Comprendre","Appliquer","Concevoir"].forEach((t,i)=>{s+=`<text x="${X(.125+i*.25)}" y="${h-m.b+18}" text-anchor="middle">${t}</text>`});
-  s+=`<text class="ttl" x="${w-m.r}" y="${h-4}" text-anchor="end">Profondeur technique →</text><text class="ttl" transform="translate(${m.l-12},${m.t}) rotate(-90)" text-anchor="end">Ancrage dans un métier ou une discipline →</text>`;
-  const pts=PTS.map(([n,x,y,t,hp])=>({n,t,hp,x:X(x),y:Y(y)}));
-  const TG=[["Socle Hi! PARIS",.44,.31,"socle"],["Mention Expert",.64,.06,"exp"],["Mention Management",.45,.87,"mgt"],["Mention IA + discipline",.54,.7,"dom"]].map(([n,x,y,k])=>({n,k,t:"s",hp:2,x:X(x),y:Y(y)}));
-  TG.slice(1).forEach(q=>{s+=`<line x1="${TG[0].x}" y1="${TG[0].y}" x2="${q.x}" y2="${q.y}" style="stroke:var(--pink);stroke-width:1.5;stroke-dasharray:3 4;opacity:.7"/>`});
-  const star=(cx,cy,R,r)=>Array.from({length:10},(_,i)=>{const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r:R;return (cx+rr*Math.cos(a)).toFixed(1)+","+(cy+rr*Math.sin(a)).toFixed(1)}).join(" ");
-  TG.forEach(p=>{s+=`<polygon points="${star(p.x,p.y,12,5.2)}" style="fill:${PC[p.k]};stroke:var(--ink);stroke-width:1.5"><title>${esc(p.n)} (proposition)</title></polygon>`});
-  pts.push(...TG);
-  pts.forEach(p=>{const c=p.hp?"var(--pink)":"var(--fr)";
-    if(p.t==="s")return;
-    s+=p.t==="d"?`<rect x="${p.x-6}" y="${p.y-6}" width="12" height="12" transform="rotate(45 ${p.x} ${p.y})" style="fill:${c}"><title>${esc(p.n)}</title></rect>`
-      :p.t==="e"?`<circle cx="${p.x}" cy="${p.y}" r="6.5" style="fill:var(--bg);stroke:${c};stroke-width:2.5"><title>${esc(p.n)}</title></circle>`
-      :`<circle cx="${p.x}" cy="${p.y}" r="7" style="fill:${c};stroke:var(--bg);stroke-width:1"><title>${esc(p.n)}</title></circle>`});
-  if(!sm){const placed=[],hit=(x,y,wd)=>x<m.l||x+wd>w-m.r||placed.some(o=>x<o.x+o.w+4&&o.x<x+wd+4&&Math.abs(o.y-y)<14)||pts.some(q=>q.x>x-6&&q.x<x+wd+6&&Math.abs(q.y-(y-4))<9);
-    pts.slice().sort((a,b)=>a.x-b.x).forEach(p=>{const wd=p.n.length*6.4;let L=null;for(const dy of [4,-10,18,-24,32]){for(const x of [p.x+11,p.x-wd-11]){if(!hit(x,p.y+dy,wd)){L={x,y:p.y+dy};break}}if(L)break}if(!L)L={x:p.x+11,y:p.y+4};placed.push({x:L.x,y:L.y,w:wd});s+=`<text x="${L.x}" y="${L.y}" style="fill:${p.hp===2?"var(--pink)":"var(--ink)"};font-weight:${p.hp===2?800:p.hp?700:500};font-size:${p.hp===2?13:12}px;paint-order:stroke;stroke:var(--bg);stroke-width:3px">${esc(p.n)}</text>`})}
-  psvg.innerHTML=s;
-}
-new ResizeObserver(()=>pdraw()).observe(pfig);
 
 // effort / reach
 const xfig=$("xfig"),xsvg=$("xsvg");
@@ -780,7 +768,7 @@ $("ftbody").onclick=e=>{const b=e.target.closest("button[data-i]");if(b){st.sel=
 // tabs
 function route(){const t=["carte","liste","eleves","typo","methode"].includes(location.hash.slice(1))?location.hash.slice(1):"carte";st.tab=t;
   ["carte","liste","eleves","typo","methode"].forEach(k=>{$("v-"+k).hidden=k!==t});document.querySelectorAll(".tabs a").forEach(a=>a.dataset.t===t?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
-  if(t==="carte"){side();draw()}if(t==="methode")rdraw();if(t==="liste")table();if(t==="eleves"){edraw();pdraw();xdraw()}if(t==="typo")tdraw()}
+  if(t==="carte"){side();draw()}if(t==="methode")rdraw();if(t==="liste")table();if(t==="eleves"){edraw();xdraw()}if(t==="typo")tdraw()}
 addEventListener("hashchange",route);
 
 legend();side();refresh();route();
