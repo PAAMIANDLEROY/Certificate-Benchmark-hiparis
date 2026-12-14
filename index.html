@@ -264,19 +264,8 @@ td .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right
 </style>
 <section class="wrap view meth elv" id="v-eleves" hidden>
   <h2>Labelliser les élèves : quatre positionnements possibles</h2>
-  <p class="lead">Un label Hi! PARIS pourrait attester un niveau de base, une expertise, une compétence de management ou l'IA appliquée à une discipline. Cette page compare ces options à partir de l'offre publique des écoles et des dispositifs existants.</p>
-  <div class="keys">
-    <div><b>Socle</b> : seul Télécom SudParis certifie chaque élève ; l'X rend l'IA obligatoire en 2A sans attestation ; rien de public à HEC.</div>
-    <div><b>Expert</b> : déjà couvert par les filières, voies et masters IA ; un label y ajouterait peu.</div>
-    <div><b>Management</b> : HEC × X le couvre avec le Certificat Data for Management.</div>
-    <div><b>IA + discipline</b> : beaucoup enseigné (cours IA de l'X, voies ENSAE, option IA de l'ENSTA), jamais certifié dans les écoles de Hi! PARIS ; à PSL, la mineure DATA le fait. C'est l'espace le plus libre.</div>
-  </div>
-
-  <h3 class="sec">1. Les quatre positionnements</h3>
-  <div class="pos4" id="pos4"></div>
-
   <div class="box" style="margin-top:18px">
-    <h3>2. Carte : certificats accessibles aux étudiants et positionnements possibles</h3>
+    <h3>1. Carte : certificats accessibles aux étudiants et positionnements possibles</h3>
     <p class="mute" style="margin:0">Niveau LMD et modalité d'évaluation. Points pleins : formation initiale ; cercles vides : formation continue ouverte aux étudiants. <b>Zones : les quatre positionnements possibles pour un certificat Hi! PARIS</b>, placés selon le niveau visé et le mode d'évaluation. Survoler une zone pour le détail ; cliquer un point ouvre sa fiche.</p>
     <div class="efig" id="efig"><svg id="esvg" role="img" aria-label="Certificats accessibles aux étudiants selon leur niveau LMD et leur modalité d'évaluation, avec les certificats proposés"></svg><div class="tip" id="etip"></div></div>
     <div class="legend" id="eleg" style="border-top:0;padding-inline:0"></div>
@@ -284,22 +273,17 @@ td .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right
   </div>
 
   <div class="box" style="margin-top:18px">
-    <h3>3. Ce que chaque école propose déjà</h3>
+    <h3>2. Ce que chaque école propose déjà</h3>
     <p class="mute" style="margin:0">Offre publique en formation initiale, décembre 2026. <i class="b c"></i>certificat ou label · <i class="b d"></i>diplôme dédié · <i class="b e"></i>enseigné sans attestation IA · <i class="b n"></i>rien de public trouvé (cases teintées).</p>
     <div class="scroll"><table class="cov" id="cov"></table></div>
   </div>
 
   <div class="box" style="margin-top:18px">
-    <h3>4. Les options critère par critère</h3>
+    <h3>3. Les options critère par critère</h3>
     <div class="scroll"><table class="cov mx" id="mx"></table></div>
   </div>
 
-  <div class="two" style="margin-top:18px">
-    <div class="box">
-      <h3>5. Effort et portée</h3>
-      <p class="mute" style="margin:0">Ordres de grandeur qualitatifs. Taille du cercle : ce que le label apporte de neuf par rapport à l'existant.</p>
-      <div class="efig xfig" id="xfig"><svg id="xsvg" role="img" aria-label="Coût de mise en place et nombre d'élèves touchés pour chaque positionnement"></svg></div>
-    </div>
+  <div style="margin-top:18px">
     <div class="prop" style="margin-top:0">
       <span class="flag">Proposition Hi! PARIS, à discuter</span>
       <h3>Un socle commun et une mention au choix</h3>
@@ -325,7 +309,7 @@ td .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right
   </div>
 
   <div class="box" style="margin-top:18px">
-    <h3>6. Repères externes</h3>
+    <h3>4. Repères externes</h3>
     <p class="mute" style="margin:0 0 6px" id="eLead"></p>
     <ul style="margin-top:10px">
       <li><b>UNESCO (2024)</b> : 12 compétences en 4 dimensions, trois niveaux <i>Comprendre, Appliquer, Créer</i>. Le socle vise <i>Comprendre → Appliquer</i>, les mentions <i>Appliquer → Créer</i>. <a href="https://inee.org/fr/node/13027706" target="_blank" rel="noopener">Cadre ↗</a></li>
@@ -666,7 +650,6 @@ const POS=[
  {k:"exp",n:"Certificat expert",d:"L'élève sait concevoir, entraîner et évaluer des modèles.",who:"Élèves des voies et filières IA",cmp:"Niveau expert de Télécom SudParis, voies IA des écoles, masters IA, labels MIAI AI Core, 3IA Côte d'Azur et ANITI"},
  {k:"mgt",n:"Certificat management",d:"L'élève sait repérer des cas d'usage, piloter un projet d'IA et le gouverner.",who:"Élèves d'HEC et ingénieurs qui veulent piloter",cmp:"Certificat Data for Management (HEC × X), AI Entrepreneurship Certificate"},
  {k:"dom",n:"Certificat IA + discipline",d:"L'élève sait appliquer l'IA à sa discipline : finance, santé, climat, droit, sciences.",who:"Élèves de toutes spécialités, après le socle",cmp:"Volet disciplinaire du cours IA de l'X, voies ENSAE, option IA de l'ENSTA, label MIAI AI & Application, mineure DATA de PSL (30 crédits)"}];
-$("pos4").innerHTML=POS.map(p=>`<div class="pc" style="--c:${PC[p.k]}"><h4>${p.n}</h4><p>${p.d}</p><span class="k">Pour qui</span>${p.who}<span class="k">Ce qui existe déjà</span>${p.cmp}</div>`).join("");
 
 // coverage by school
 const S={c:"Certificat ou label",d:"Diplôme dédié",e:"Enseigné sans attestation IA",n:"Rien de public trouvé"};
@@ -693,20 +676,6 @@ const MX=[
  ["Coût de mise en place",["Faible, sauf création d'un socle à HEC","Faible (reconnaissance)","Moyen","Moyen : un référentiel par discipline"]]];
 $("mx").innerHTML=`<thead><tr><th>Critère</th>${POS.map(p=>`<th style="border-top:4px solid ${PC[p.k]}">${p.n}</th>`).join("")}</tr></thead><tbody>${MX.map(([c,v])=>`<tr><td>${c}</td>${v.map(t=>`<td>${t}</td>`).join("")}</tr>`).join("")}</tbody>`;
 
-
-// effort / reach
-const xfig=$("xfig"),xsvg=$("xsvg");
-const XP=[["socle","Niveau de base",.3,.9,.55],["exp","Expert",.15,.15,.2],["mgt","Management",.55,.32,.45],["dom","IA + discipline",.7,.66,1]];
-function xdraw(){
-  if(st.tab!=="eleves")return;const w=xfig.clientWidth,h=xfig.clientHeight;if(!w)return;const m={l:30,r:12,t:12,b:40};
-  const X=v=>m.l+v*(w-m.l-m.r),Y=v=>h-m.b-v*(h-m.t-m.b);let s="";
-  s+=`<line x1="${X(.5)}" y1="${m.t}" x2="${X(.5)}" y2="${h-m.b}" style="stroke:var(--grid)" stroke-dasharray="4 4"/><line x1="${m.l}" y1="${Y(.5)}" x2="${w-m.r}" y2="${Y(.5)}" style="stroke:var(--grid)" stroke-dasharray="4 4"/>`;
-  s+=`<line x1="${m.l}" y1="${h-m.b}" x2="${w-m.r}" y2="${h-m.b}" style="stroke:var(--grid)"/><line x1="${m.l}" y1="${m.t}" x2="${m.l}" y2="${h-m.b}" style="stroke:var(--grid)"/>`;
-  s+=`<text x="${m.l}" y="${h-m.b+18}">faible</text><text x="${w-m.r}" y="${h-m.b+18}" text-anchor="end">élevé</text><text class="ttl" x="${X(.5)}" y="${h-4}" text-anchor="middle">Coût de mise en place</text><text class="ttl" transform="translate(${m.l-12},${m.t}) rotate(-90)" text-anchor="end">Élèves touchés →</text>`;
-  XP.forEach(([k,n,x,y,r])=>{const R=14+r*22;s+=`<circle cx="${X(x)}" cy="${Y(y)}" r="${R}" style="fill:${PC[k]};fill-opacity:.25;stroke:${PC[k]};stroke-width:2"/><text x="${X(x)}" y="${Y(y)+4}" text-anchor="middle" style="fill:var(--ink);font-weight:800;font-size:13px;paint-order:stroke;stroke:var(--bg);stroke-width:3px">${n}</text>`});
-  xsvg.innerHTML=s;
-}
-new ResizeObserver(()=>xdraw()).observe(xfig);
 
 // typologies
 const CL=[
@@ -765,7 +734,7 @@ $("ftbody").onclick=e=>{const b=e.target.closest("button[data-i]");if(b){st.sel=
 // tabs
 function route(){const t=["carte","liste","eleves","typo","methode"].includes(location.hash.slice(1))?location.hash.slice(1):"carte";st.tab=t;
   ["carte","liste","eleves","typo","methode"].forEach(k=>{$("v-"+k).hidden=k!==t});document.querySelectorAll(".tabs a").forEach(a=>a.dataset.t===t?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
-  if(t==="carte"){side();draw()}if(t==="methode")rdraw();if(t==="liste")table();if(t==="eleves"){edraw();xdraw()}if(t==="typo")tdraw()}
+  if(t==="carte"){side();draw()}if(t==="methode")rdraw();if(t==="liste")table();if(t==="eleves")edraw();if(t==="typo")tdraw()}
 addEventListener("hashchange",route);
 
 legend();side();refresh();route();
