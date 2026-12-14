@@ -103,8 +103,6 @@ svg .ttl{fill:var(--ink);font-weight:700}
 .ser li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;align-items:center;font-size:13px;line-height:1.3;color:var(--mute)}
 .ser li b{color:var(--ink)}
 .ser svg{width:30px;height:30px}
-.nohours{padding:10px 14px 14px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
-.nohours button{border:1px dashed var(--line);background:none;border-radius:8px;padding:4px 9px;margin:4px 6px 0 0;cursor:pointer;font-size:13px;color:var(--ink)}
 .side{padding:18px;align-self:start;position:sticky;top:60px}
 .side h2{font-size:22px;line-height:1.15;margin:8px 0 4px;font-weight:800}
 .side .inst{color:var(--mute);margin:0 0 14px}
@@ -151,7 +149,6 @@ td a.lk{color:var(--brand);font-weight:700;text-decoration:none;white-space:nowr
     <div class="fig" id="fig"><svg id="svg" role="img" aria-label="Nuage de points des certificats IA"></svg><div class="tip" id="tip"></div><div class="hint" id="hint">Glisser pour tourner</div></div>
     <div class="legend" id="legend"></div>
     <div class="ser"><h3>Modalité d'évaluation (taille des points, profondeur en 3D)</h3><ol id="serLeg"></ol></div>
-    <div class="nohours" id="nohours"></div>
   </section>
   <aside class="box side" id="side" aria-live="polite"></aside>
  </div>
@@ -553,12 +550,7 @@ fchips();
 $("lfil").onclick=e=>{const b=e.target.closest("button[data-g]");if(b)$("chips").querySelector(`[data-g="${b.dataset.g}"]`).click()};
 function syncChips(){document.querySelectorAll("#lfil [data-g]").forEach(b=>b.setAttribute("aria-pressed",st.groups[b.dataset.g]));document.querySelectorAll("#stu,[data-stu]").forEach(c=>c.checked=st.stu)}
 
-function nohours(){
-  const m=D.filter(d=>(H(d)==null||d.lx<0)&&visible(d));
-  $("nohours").innerHTML=m.length?`Hors carte, faute de volume horaire et de prix exploitable (${m.length}) :<br>`+m.map(d=>`<button data-i="${d.i}" style="border-color:${colorOf(d)}">${esc(d.name)}</button>`).join(""):"";
-}
-$("nohours").onclick=e=>{const b=e.target.closest("button[data-i]");if(b)select(+b.dataset.i)};
-function refresh(){draw();table();nohours();syncChips()}
+function refresh(){draw();table();syncChips()}
 
 // price × hours chart
 const ests=D.filter(d=>d.he);
