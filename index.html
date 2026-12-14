@@ -373,7 +373,7 @@ td .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right
 
 <section class="wrap view meth" id="v-methode" hidden>
   <h2>Comment les certificats sont placés</h2>
-  <p class="mute" style="max-width:75ch">Périmètre : seuls les certificats, attestations et labels sont comptés. Les cours dédiés, qui ne délivrent pas de certificat propre, sont exclus : cours IA obligatoire de l'X (2A), mineure IA EFELIA, Data Bootcamp Hi! PARIS, parcours IA Pix. Orientation et thématiques : chaque certificat est rattaché à une orientation (niveau de base, expert, management et gouvernance, IA + discipline) et à une ou plusieurs des sept thématiques, d'après son contenu publié ; le classement est fait à la main à partir de règles sur le contenu, puis relu. Sur les échelles logarithmiques, les volumes de 10 h ou moins sont regroupés en bas (« ≤ 10 h ») : entre 5 et 8 h, l'écart n'a pas de sens. La case « Accès élève » ne garde que la formation initiale : certificats réservés aux élèves ou étudiants, ou ouverts gratuitement aux élèves dans le cadre scolaire ou universitaire.</p>
+  <p class="mute" style="max-width:75ch">Périmètre : seuls les certificats, attestations et labels sont comptés. Les cours dédiés, qui ne délivrent pas de certificat propre, sont exclus : cours IA obligatoire de l'X (2A), mineure IA EFELIA, Data Bootcamp Hi! PARIS, parcours IA Pix. Orientation et thématiques : chaque certificat est rattaché à une orientation (niveau de base, expert, management et gouvernance, IA + discipline) et à une ou plusieurs des sept thématiques, d'après son contenu publié ; le classement est fait à la main à partir de règles sur le contenu, puis relu. Sur les échelles logarithmiques, les volumes de 30 h ou moins sont regroupés en bas (« ≤ 30 h ») : en dessous, l'écart entre deux formats courts n'a pas de sens. La case « Accès élève » ne garde que la formation initiale : certificats réservés aux élèves ou étudiants, ou ouverts gratuitement aux élèves dans le cadre scolaire ou universitaire.</p>
   <div class="cols">
     <div class="box">
       <h3>Le niveau LMD mesure le contenu, pas le public</h3>
@@ -465,7 +465,7 @@ const press=(a,b,on)=>{$(a).setAttribute("aria-pressed",on);$(b).setAttribute("a
 
 // projection
 const fig=$("fig"),svg=$("svg"),tip=$("tip");
-const HMIN=10,ny=h=>(Math.log10(Math.max(HMIN,h))-1)/(Math.log10(1200)-1)*2-1;
+const HMIN=30,ny=h=>(Math.log10(Math.max(HMIN,h))-Math.log10(HMIN))/(Math.log10(1200)-Math.log10(HMIN))*2-1;
 const nx=lx=>(lx+.5)/LEV.length*2-1;
 const nz=s=>s==null?1:1-(s-1)/2;
 let W=0,Hh=0,M={l:64,r:24,t:34,b:46},B={x0:-1,x1:1,y0:-1,y1:1};
@@ -481,7 +481,7 @@ function draw(){
   let s="";
   LEV.forEach((l,i)=>{if(i%2)return;const a=nx(i)-1/LEV.length,b=nx(i)+1/LEV.length;s+=`<polygon points="${P(a,-1,1)} ${P(b,-1,1)} ${P(b,1,1)} ${P(a,1,1)}" style="fill:var(--panel)"/>`});
   if(st.t>.02){[1,2,3,4,5].forEach(v=>{s+=line([-1,-1,nz(v)],[1,-1,nz(v)],.7*st.t)});LEV.forEach((l,i)=>{s+=line([nx(i),-1,-1],[nx(i),-1,1],.5*st.t)})}
-  const TK=[10,30,100,300,1000];
+  const TK=[30,100,300,1000];
   TK.forEach(h=>{s+=line([-1,ny(h),1],[1,ny(h),1],.8);if(st.t>.02)s+=line([-1,ny(h),-1],[-1,ny(h),1],.8*st.t)});
   [[[-1,-1,-1],[1,-1,-1]],[[-1,-1,-1],[-1,1,-1]],[[-1,-1,1],[1,-1,1]],[[-1,-1,1],[-1,1,1]],[[1,-1,-1],[1,-1,1]],[[-1,-1,-1],[-1,-1,1]],[[-1,1,1],[1,1,1]],[[1,-1,1],[1,1,1]],[[-1,1,-1],[-1,1,1]]].forEach(([a,b])=>{s+=line(a,b,1.6)});
   const pts=D.filter(d=>H(d)!=null&&d.lx>=0).map(d=>{const p=proj(nx(d.lx)+d.jx*2/LEV.length,ny(H(d))+d.jy,Math.max(-1,Math.min(1,nz(d.s)+d.jz*.5)));return {d,x:p[0],y:p[1],z:p[2]}}).sort((a,b)=>b.z-a.z);
@@ -583,12 +583,12 @@ $("rl").onclick=()=>{rlog=true;press("rl","rn",true);rdraw()};$("rn").onclick=()
 const rfig=$("rfig"),rsvg=$("rsvg");
 function rdraw(){
   if(st.tab!=="methode")return;const w=rfig.clientWidth,h=rfig.clientHeight;if(!w)return;const sm=w<520,m={l:sm?46:58,r:sm?12:20,t:14,b:42};
-  const xd=rlog?[100,30000]:[0,20000],yd=rlog?[10,1500]:[0,1200];
+  const xd=rlog?[100,30000]:[0,20000],yd=rlog?[30,1500]:[0,1200];
   const sc=(v,d,a,b)=>rlog?a+(Math.log10(v)-Math.log10(d[0]))/(Math.log10(d[1])-Math.log10(d[0]))*(b-a):a+(v-d[0])/(d[1]-d[0])*(b-a);
   const X=v=>sc(Math.max(v,xd[0]||1e-9),xd,m.l,w-m.r),Y=v=>sc(Math.max(v,yd[0]||1e-9),yd,h-m.b,m.t);
   let s="";
-  const yt=rlog?[10,30,100,300,1000]:[0,300,600,900,1200],xt=rlog?[100,1000,10000]:[0,5000,10000,15000,20000];
-  yt.forEach(v=>{s+=`<line x1="${m.l}" x2="${w-m.r}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:var(--grid)" stroke-opacity=".5"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end">${rlog&&v===10?"≤ 10":v}${sm?"":" h"}</text>`});
+  const yt=rlog?[30,100,300,1000]:[0,300,600,900,1200],xt=rlog?[100,1000,10000]:[0,5000,10000,15000,20000];
+  yt.forEach(v=>{s+=`<line x1="${m.l}" x2="${w-m.r}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:var(--grid)" stroke-opacity=".5"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end">${rlog&&v===30?"≤ 30":v}${sm?"":" h"}</text>`});
   xt.forEach((v,j)=>{if(sm&&!rlog&&j%2)return;s+=`<text x="${X(v)}" y="${h-m.b+20}" text-anchor="middle">${rlog&&v===100?"≤ 100 €":v>=1000?v/1000+" k€":v+" €"}</text>`});
   s+=`<text class="ttl" x="${w-m.r}" y="${h-4}" text-anchor="end">Prix</text><text class="ttl" x="${m.l}" y="${m.t+2}" dy="-2">Heures</text>`;
   s+=`<defs><clipPath id="rc"><rect x="${m.l}" y="${m.t}" width="${w-m.l-m.r}" height="${h-m.t-m.b}"/></clipPath></defs><g clip-path="url(#rc)">`;
@@ -744,14 +744,14 @@ $("tcards").onclick=e=>{const b=e.target.closest(".tc");if(!b)return;const k=+b.
 $("treset").onclick=()=>{tsel.clear();tcards();tdraw()};
 function tdraw(){
   if(st.tab!=="typo")return;const w=tfig.clientWidth,h=tfig.clientHeight;if(!w)return;const sm=w<560,m={l:sm?40:60,r:14,t:14,b:58};
-  const ymin=1,ymax=3.1,X=lx=>m.l+(lx+.5)/LEV.length*(w-m.l-m.r),Y=v=>h-m.b-34-((v-ymin)/(ymax-ymin))*(h-m.t-m.b-34);
+  const ymin=Math.log10(30),ymax=3.1,X=lx=>m.l+(lx+.5)/LEV.length*(w-m.l-m.r),Y=v=>h-m.b-34-((v-ymin)/(ymax-ymin))*(h-m.t-m.b-34);
   const yNo=h-m.b-8;let s="";
   LEV.forEach((l,i)=>{if(i%2)return;s+=`<rect x="${X(i-.5)}" y="${m.t}" width="${X(i+.5)-X(i-.5)}" height="${h-m.t-m.b+16}" style="fill:var(--panel)"/>`});
-  [10,100,1000].forEach(v=>{const y=Y(Math.log10(v));s+=`<line x1="${m.l}" x2="${w-m.r}" y1="${y}" y2="${y}" style="stroke:var(--grid)" stroke-opacity=".6"/><text x="${m.l-8}" y="${y+4}" text-anchor="end">${v===10?"≤ 10":nf(v)} h</text>`});
+  [30,100,300,1000].forEach(v=>{const y=Y(Math.log10(v));s+=`<line x1="${m.l}" x2="${w-m.r}" y1="${y}" y2="${y}" style="stroke:var(--grid)" stroke-opacity=".6"/><text x="${m.l-8}" y="${y+4}" text-anchor="end">${v===30?"≤ 30":nf(v)} h</text>`});
   s+=`<text x="${m.l-8}" y="${yNo+4}" text-anchor="end" style="font-style:italic">?</text>`;
   LEV.forEach((l,i)=>{s+=`<text x="${X(i)}" y="${h-m.b+34}" text-anchor="middle">${l}</text>`});
   s+=`<text class="ttl" x="${w-m.r}" y="${h-4}" text-anchor="end">Niveau LMD estimé · « ? » : volume inconnu</text>`;
-  const pts=D.filter(d=>d.cl!=null&&d.lx>=0&&visible(d)).map(d=>{const hv=d.h??d.he;return {d,x:X(d.lx+d.jx),y:hv!=null?Y(Math.log10(Math.max(hv,10))+d.ty):yNo+d.jz*14}});
+  const pts=D.filter(d=>d.cl!=null&&d.lx>=0&&visible(d)).map(d=>{const hv=d.h??d.he;return {d,x:X(d.lx+d.jx),y:hv!=null?Y(Math.log10(Math.max(hv,30))+d.ty):yNo+d.jz*14}});
   pts.sort((a,b)=>tsel.has(a.d.cl)-tsel.has(b.d.cl));
   pts.forEach(({d,x,y})=>{const c=CL[d.cl].c,hv=d.i===thov,dim=tsel.size>0&&!tsel.has(d.cl);
     s+=`<circle data-i="${d.i}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${hv?8:dim?4.5:6.5}" style="fill:${c};fill-opacity:${dim?.15:.88};stroke:${hv?"var(--ink)":"var(--bg)"};stroke-width:${hv?2:1}"/>`});
